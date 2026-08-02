@@ -1,10 +1,16 @@
 export interface ContactConfig {
-	submitUrl: string; // placeholder endpoint for v1 — swap for the real Resend-backed endpoint later
+	/**
+	 * Public intake endpoint for the contact form.
+	 *
+	 * This site is statically built, so there is no server here to post to.
+	 * Submissions go cross-origin to the custom email inbox app, which stores them
+	 * directly as inbox messages (no Resend round trip). Two things have to line
+	 * up for a submission to succeed: this URL, and that app's
+	 * `CONTACT_ALLOWED_ORIGINS` allowlist including this site's origin.
+	 */
+	submitUrl: string;
 }
 
-// PLACEHOLDER_COPY: this is a stub endpoint (no real backend yet, per docs/00-overview.md's
-// contact resolution). Swapping this one value is the only change needed to point the
-// contact form at a real backend.
 export const contact: ContactConfig = {
-	submitUrl: 'https://example.com/api/placeholder-contact-endpoint'
+	submitUrl: 'https://mail.caseynazelrod.com/api/contact'
 };
