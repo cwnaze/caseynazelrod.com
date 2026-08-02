@@ -7,26 +7,40 @@
 	let email = $state('');
 	let message = $state('');
 	let status = $state<SubmitStatus>('idle');
+	let errorMessage = $state('');
+	// Honeypot: hidden from people, filled in by bots. Submitted as-is; the
+	// endpoint silently drops any submission that has it set.
+	let website = $state('');
+
+	const DEFAULT_ERROR = 'Something went wrong sending that — please try again in a moment.';
 
 	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 		status = 'submitting';
+		errorMessage = '';
 		try {
-			// mode: 'no-cors' is intentional for this placeholder stub — contact.submitUrl
-			// doesn't point at a real, CORS-aware backend yet (see data/contact.ts), so a
-			// normal-mode fetch would reject with an opaque "Failed to fetch" network error
-			// even though the request itself isn't the problem. no-cors resolves as long as
-			// the network layer can reach the host at all, which is enough to show a success
-			// state for now. Once a real Resend-backed endpoint exists, switch back to the
-			// default cors mode and check response.ok instead of assuming success.
-			await fetch(contact.submitUrl, {
+			const response = await fetch(contact.submitUrl, {
 				method: 'POST',
-				mode: 'no-cors',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ name, email, message })
+				body: JSON.stringify({ name, email, message, website })
 			});
+
+			if (!response.ok) {
+				// The endpoint returns a JSON `error` for the cases a visitor can act
+				// on (a malformed address, too many messages sent). Surface it when
+				// present; anything else is ours to fix, not theirs to read about.
+				const body = await response.json().catch(() => null);
+				errorMessage =
+					response.status === 429 || response.status === 400
+						? (body?.error ?? DEFAULT_ERROR)
+						: DEFAULT_ERROR;
+				status = 'error';
+				return;
+			}
+
 			status = 'success';
 		} catch {
+			errorMessage = DEFAULT_ERROR;
 			status = 'error';
 		}
 	}
@@ -74,6 +88,17 @@
 			></textarea>
 		</div>
 
+		<div class="hidden" aria-hidden="true">
+			<label for="contact-website">Website</label>
+			<input
+				id="contact-website"
+				type="text"
+				tabindex="-1"
+				autocomplete="off"
+				bind:value={website}
+			/>
+		</div>
+
 		<button
 			type="submit"
 			disabled={status === 'submitting'}
@@ -83,9 +108,7 @@
 		</button>
 
 		{#if status === 'error'}
-			<p class="text-purple" role="alert">
-				Something went wrong sending that — please try again in a moment.
-			</p>
+			<p class="text-purple" role="alert">{errorMessage}</p>
 		{/if}
 	</form>
 {/if}
