@@ -186,15 +186,18 @@
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-2);
 		white-space: nowrap;
 		will-change: transform;
 	}
 	.balloon {
+		font-family: var(--font-mono);
+		letter-spacing: 0;
 		display: grid;
 		place-items: center;
 		width: 30px;
@@ -211,7 +214,7 @@
 	.callout.live .balloon {
 		background: var(--color-signal);
 		border-color: var(--color-signal);
-		color: #fff;
+		color: var(--color-ink);
 	}
 	.callout.live .name {
 		color: var(--color-signal-ink);

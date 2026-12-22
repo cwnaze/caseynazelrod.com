@@ -80,9 +80,10 @@
 		padding: 0.3rem 0.6rem;
 		background: var(--color-ink);
 		color: var(--color-paper);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.8rem;
 		text-transform: uppercase;
 	}
 	.head {
@@ -118,9 +119,11 @@
 	}
 	.stack {
 		margin: 1rem 0 0;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.02em;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: uppercase;
 		color: var(--color-ink-3);
 	}
 	.links {

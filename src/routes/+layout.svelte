@@ -23,7 +23,10 @@
 		padding: 0.75rem 1rem;
 		background: var(--color-ink);
 		color: var(--color-paper);
-		font-family: var(--font-mono);
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 		font-size: 0.8rem;
 	}
 	.skip:focus {

@@ -57,13 +57,14 @@
 	.balloon.live {
 		background: var(--color-signal);
 		border-color: var(--color-signal);
-		color: #fff;
+		color: var(--color-ink);
 	}
 	.part {
 		margin: 0.75rem 0 2.5rem calc(2.75rem + 1rem);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 	}
