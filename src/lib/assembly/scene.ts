@@ -531,17 +531,34 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 		base.add(bore, threads);
 	}
 
-	// Vent slots on the +x wall and a USB-C cutout lined up with the board's connector.
+	// Vent slots and the USB-C opening on the +x wall. They are drawn as flat
+	// inset faces just proud of the wall's bevelled skin, with a polygon offset,
+	// so they never fight the wall for the same pixels.
+	const WALL_X = 2.117;
+	const inset = (mat: THREE.MeshStandardMaterial) => {
+		mat.polygonOffset = true;
+		mat.polygonOffsetFactor = -2;
+		mat.polygonOffsetUnits = -2;
+		return mat;
+	};
+	const slotMat = inset(std({ color: '#141618', roughness: 0.85 }));
+	const portRim = inset(std({ color: '#2a2d30', metalness: 0.6, roughness: 0.4 }));
+	const tongue = inset(std({ color: '#c9ccd0', metalness: 1, roughness: 0.3 }));
+	const face = (shape: THREE.Shape, mat: THREE.Material, y: number, z: number, lift = 0) => {
+		const m = new THREE.Mesh(geo(new THREE.ShapeGeometry(shape, 12)), mat);
+		m.rotation.y = Math.PI / 2; // face +x; shape x runs along -z
+		m.position.set(WALL_X + lift, y, z);
+		base.add(m);
+	};
 	for (let i = 0; i < 9; i++) {
 		const z = -1.3 + i * 0.16;
-		if (z > 0.05 && z < 0.55) continue; // leave room for the port
-		const slot = new THREE.Mesh(geo(new RoundedBoxGeometry(0.02, 0.42, 0.06, 2, 0.01)), epoxy);
-		slot.position.set(2.101, 0.5, z);
-		base.add(slot);
+		if (z > 0.0 && z < 0.6) continue; // leave room for the port
+		face(roundedRect(0.06, 0.42, 0.03), slotMat, 0.5, z);
 	}
-	const port = new THREE.Mesh(geo(new RoundedBoxGeometry(0.03, 0.12, 0.34, 3, 0.05)), epoxy);
-	port.position.set(2.1, 0.59, 0.3);
-	base.add(port);
+	// USB-C: a dark stadium opening with a thin rim and the bright contact tongue.
+	face(roundedRect(0.4, 0.16, 0.08), portRim, 0.59, 0.3);
+	face(roundedRect(0.34, 0.11, 0.055), slotMat, 0.59, 0.3, 0.001);
+	face(roundedRect(0.2, 0.025, 0.012), tongue, 0.59, 0.3, 0.002);
 	root.add(base);
 
 	const shadow = new THREE.Mesh(

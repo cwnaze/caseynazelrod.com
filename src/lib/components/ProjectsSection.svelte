@@ -5,9 +5,11 @@
 </script>
 
 <Section id="projects" title="What I build">
-	<p class="intro">Software I designed, wrote, and shipped. The source is public.</p>
+	<p class="intro" data-reveal="prose">
+		Software I designed, wrote, and shipped. The source is public.
+	</p>
 	{#each projects as p, i (p.slug)}
-		<article class="detail">
+		<article class="detail" data-reveal="detail">
 			{#if p.images[0]}
 				<figure>
 					<enhanced:img

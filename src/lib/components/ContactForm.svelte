@@ -49,7 +49,7 @@
 {#if status === 'success'}
 	<p class="done" role="status">Message sent. Thanks, {name || 'friend'}; I'll reply soon.</p>
 {:else}
-	<form onsubmit={handleSubmit} aria-busy={status === 'submitting'}>
+	<form data-reveal="form" onsubmit={handleSubmit} aria-busy={status === 'submitting'}>
 		<div class="row">
 			<label for="contact-name">Name</label>
 			<input

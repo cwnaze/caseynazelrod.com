@@ -10,13 +10,15 @@
 </script>
 
 <section {id} class="section" aria-labelledby="{id}-title">
-	<h2 id="{id}-title">
-		<span class="balloon" class:live={assembly.active === index} aria-hidden="true"
-			>{index + 1}</span
-		>
-		<span>{title}</span>
-	</h2>
-	<p class="part">Part {index + 1}: {part.part}</p>
+	<div data-reveal="head">
+		<h2 id="{id}-title">
+			<span class="balloon" class:live={assembly.active === index} aria-hidden="true"
+				>{index + 1}</span
+			>
+			<span class="title">{title}</span>
+		</h2>
+		<p class="part">Part {index + 1}: {part.part}</p>
+	</div>
 	{@render children()}
 </section>
 

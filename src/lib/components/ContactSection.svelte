@@ -5,11 +5,11 @@
 </script>
 
 <Section id="contact" title="Sealed. Let's talk.">
-	<p class="lead">
+	<p class="lead" data-reveal="prose">
 		If you're hiring for security, LinkedIn is the fastest way to reach me. Or send a note here; it
 		lands straight in my inbox.
 	</p>
-	<div class="actions">
+	<div class="actions" data-reveal="actions">
 		<a class="primary" href={hero.linkedinUrl} target="_blank" rel="noopener noreferrer"
 			>Connect on LinkedIn</a
 		>

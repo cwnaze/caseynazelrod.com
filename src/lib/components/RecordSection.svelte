@@ -4,14 +4,14 @@
 </script>
 
 <Section id="record" title="Tested under attack">
-	<p class="intro">
+	<p class="intro" data-reveal="prose">
 		International and national competition in offensive and defensive security, from Bangkok to
 		Tartu.
 	</p>
-	<ol class="log">
+	<ol class="log" data-reveal="log">
 		{#each accomplishments as a (a.id)}
 			<li>
-				<span class="year tabular">{a.date?.slice(0, 4)}</span>
+				<span class="year tabular" data-year={a.date?.slice(0, 4)}>{a.date?.slice(0, 4)}</span>
 				<div>
 					<h3>{a.title}</h3>
 					{#if a.description}<p>{a.description}</p>{/if}

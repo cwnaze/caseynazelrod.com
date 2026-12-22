@@ -15,11 +15,13 @@
 
 <Section id="role" title="Security engineering, then everything else">
 	{#each about.narrative as paragraph, i (i)}
-		<p class="prose">{paragraph}</p>
+		<p class="prose" data-reveal="prose">{paragraph}</p>
 	{/each}
-	<p class="prose now">Currently building <strong>{about.currentlyBuilding}</strong>.</p>
+	<p class="prose now" data-reveal="prose">
+		Currently building <strong>{about.currentlyBuilding}</strong>.
+	</p>
 
-	<table>
+	<table data-reveal="rows">
 		<caption>Experience</caption>
 		<thead>
 			<tr><th scope="col">Role</th><th scope="col">Where</th><th scope="col">When</th></tr>

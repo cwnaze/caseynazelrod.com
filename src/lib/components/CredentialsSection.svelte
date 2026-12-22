@@ -21,8 +21,8 @@
 </script>
 
 <Section id="credentials" title="Credentials">
-	<p class="edu">{about.education}</p>
-	<table>
+	<p class="edu" data-reveal="prose">{about.education}</p>
+	<table data-reveal="rows">
 		<thead>
 			<tr>
 				<th scope="col">Certification</th>

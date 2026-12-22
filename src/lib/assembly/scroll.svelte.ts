@@ -1,4 +1,5 @@
 import { stages } from '$lib/data/assembly';
+import { startReveals } from './reveals';
 
 /**
  * Shared assembly progress. stage[i] goes 0 → 1 as section i scrolls into place;
@@ -70,9 +71,11 @@ export async function startScrollAssembly(): Promise<() => void> {
 			? ScrollTrigger.create({
 					trigger: el,
 					start: 'top 88%',
-					// The last stage is a sequence (four screws, then the seal): give it the
-					// section's whole scroll range.
-					end: i === sections.length - 1 ? 'bottom bottom' : 'top 30%',
+					// Each part travels across its whole section, so something is always
+					// moving: it starts creeping as the section enters, ramps up, then seats
+					// (the scene eases each stage with smootherstep). The last stage is a
+					// sequence and runs to the very bottom of the page.
+					end: i === sections.length - 1 ? 'bottom bottom' : 'bottom 75%',
 					scrub: true,
 					onUpdate: (self) => {
 						assembly.stage[i] = self.progress;
@@ -82,7 +85,10 @@ export async function startScrollAssembly(): Promise<() => void> {
 			: null
 	);
 
+	const stopReveals = startReveals(gsap, ScrollTrigger);
+
 	return () => {
+		stopReveals();
 		triggers.forEach((t) => t?.kill());
 		document.removeEventListener('click', onClick);
 		gsap.ticker.remove(tick);

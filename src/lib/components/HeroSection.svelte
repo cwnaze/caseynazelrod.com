@@ -6,22 +6,22 @@
 </script>
 
 <section id="top" class="hero" aria-labelledby="hero-name">
-	<div class="block">
-		<h1 id="hero-name">
-			<span>{first}</span>
-			<span>{last}</span>
+	<div class="block" data-hero="block">
+		<h1 id="hero-name" data-hero="name">
+			<span class="line"><span>{first}</span></span>
+			<span class="line"><span>{last}</span></span>
 		</h1>
-		<p class="role">
+		<p class="role" data-hero="role">
 			{hero.title} <span class="at">at</span> <span class="org">{hero.org}</span>
 		</p>
-		<p class="lead">{hero.lead}</p>
-		<div class="actions">
+		<p class="lead" data-hero="lead">{hero.lead}</p>
+		<div class="actions" data-hero="actions">
 			<a class="primary" href="#projects">See what I build</a>
 			<a class="secondary" href={hero.linkedinUrl} target="_blank" rel="noopener noreferrer"
 				>Connect on LinkedIn</a
 			>
 		</div>
-		<dl class="fields tabular">
+		<dl class="fields tabular" data-hero="fields">
 			<div>
 				<dt>Drawing</dt>
 				<dd>Exploded view</dd>
@@ -44,7 +44,7 @@
 			</div>
 		</dl>
 	</div>
-	<p class="cue">Scroll to assemble</p>
+	<p class="cue" data-hero="cue">Scroll to assemble</p>
 </section>
 
 <style>
@@ -59,7 +59,6 @@
 	.block {
 		border: 1px solid var(--color-ink);
 		background: var(--color-paper);
-		animation: draw 1100ms var(--ease-settle) both;
 	}
 	h1 {
 		margin: 0;
@@ -72,7 +71,12 @@
 		text-transform: uppercase;
 		border-bottom: 1px solid var(--color-ink);
 	}
-	h1 span {
+	h1 .line {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.04em;
+	}
+	h1 .line > span {
 		display: block;
 	}
 	.role {
@@ -186,16 +190,6 @@
 		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
-	}
-
-	/* The title block's lines draw in once, left to right, from an already-legible state. */
-	@keyframes draw {
-		from {
-			clip-path: inset(0 100% 0 0);
-		}
-		to {
-			clip-path: inset(0 0 0 0);
-		}
 	}
 
 	@media (max-width: 899px) {
