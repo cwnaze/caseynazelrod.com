@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T02:59:38+00:00",
+  "title": "Design System: Casey Nazelrod",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Film",
+        "canonical": "oklch(93.7% 0.004 157.2)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606161",
+          "#818382",
+          "#a4a5a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Pressed Film",
+        "canonical": "oklch(90.6% 0.005 165.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606261",
+          "#818382",
+          "#a3a6a4",
+          "#c7cac8",
+          "#ecefee"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Major Grid Line",
+        "canonical": "oklch(87.8% 0.006 170.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242525",
+          "#414242",
+          "#606261",
+          "#808382",
+          "#a2a6a4",
+          "#c6cac9",
+          "#ecefee"
+        ]
+      },
+      "grid-minor": {
+        "role": "neutral",
+        "displayName": "Minor Grid Line",
+        "canonical": "oklch(91.2% 0.005 165.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606261",
+          "#818382",
+          "#a3a6a4",
+          "#c7cac8",
+          "#ecefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(20.3% 0.008 248.2)",
+        "tonalRamp": [
+          "#090b0d",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "oklch(37.2% 0.015 248.2)",
+        "tonalRamp": [
+          "#080c0f",
+          "#21262a",
+          "#3d4349",
+          "#5c6268",
+          "#7e8388",
+          "#a1a5aa",
+          "#c6c9cc",
+          "#edeff0"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Meta Graphite",
+        "canonical": "oklch(47.8% 0.016 248.2)",
+        "tonalRamp": [
+          "#090b0e",
+          "#21262a",
+          "#3d4349",
+          "#5b626a",
+          "#7c838a",
+          "#a0a6ab",
+          "#c5cace",
+          "#eceff2"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Anodized Safety Orange",
+        "canonical": "oklch(62.8% 0.189 38.9)",
+        "tonalRamp": [
+          "#1e0100",
+          "#451000",
+          "#722405",
+          "#a5380c",
+          "#d6511f",
+          "#f2805b",
+          "#ffaf91",
+          "#ffdcc4"
+        ]
+      },
+      "signal-ink": {
+        "role": "primary",
+        "displayName": "Deep Anodize",
+        "canonical": "oklch(49.8% 0.151 39.2)",
+        "tonalRamp": [
+          "#1f0000",
+          "#460f00",
+          "#722505",
+          "#a23b13",
+          "#c16546",
+          "#da9077",
+          "#f3baa7",
+          "#ffe4d6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name in the title block only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, led by the numbered balloon."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Hero role line and education line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose at 52 to 62ch."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Lead paragraphs and project summaries."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, field labels, title-block keys, captions, footer; uppercase."
+      },
+      "label-action": {
+        "displayName": "Action Label",
+        "purpose": "Buttons and text links; uppercase."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Numbers only: dates, sheet, part and revision numbers, status stamps."
+      }
+    },
+    "shadows": [],
+    "depthNote": "The page has no CSS shadows. Depth exists only in the 3D scene: room-environment reflections, key light #ffffff at 1.5 and rim light #dfe6ff at 0.6, ACES filmic tone mapping at exposure 1.05, a graphite contact shadow rgba(20,23,26,0.55) fading out under the module, opacity 0.25 rising to 0.60 as the unit closes.",
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All CSS state transitions (200ms controls, 300ms balloons and leaders) and the title block draw-in."
+      },
+      {
+        "name": "duration-control",
+        "value": "200ms",
+        "purpose": "Hover and focus color changes on buttons and links."
+      },
+      {
+        "name": "duration-callout",
+        "value": "300ms",
+        "purpose": "Balloon fill and leader stroke changes when a part goes live."
+      },
+      {
+        "name": "title-block-draw",
+        "value": "1100ms clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "The hero title block draws in once, left to right, from a legible state."
+      },
+      {
+        "name": "scroll-smoothing",
+        "value": "Lenis lerp 0.09, smoothWheel",
+        "purpose": "Inertial scroll when motion is allowed; anchor links glide over 1.4s with a -64px offset."
+      },
+      {
+        "name": "stage-scrub",
+        "value": "ScrollTrigger scrub, start top 88%, end top 30% (last stage: bottom bottom)",
+        "purpose": "Binds each section scroll range to its part progress 0 to 1."
+      },
+      {
+        "name": "damped-follow",
+        "value": "k = 1 - exp(-dt * 5.5)",
+        "purpose": "The scene chases each stage target with a critically damped follow so jumpy wheels still glide."
+      },
+      {
+        "name": "smootherstep",
+        "value": "x*x*x*(x*(x*6-15)+10)",
+        "purpose": "Part travel and seating: zero velocity at both ends, no bounce."
+      },
+      {
+        "name": "screw-drive",
+        "value": "drop 0-0.18, each screw drives at 0.18 + i*0.17 (+0.03 to +0.15), one revolution per 0.045 pitch over 0.45 engagement; seal 0.88-1",
+        "purpose": "The final stage sequence: four screws drop, drive in turn at thread pitch, then the tamper seal applies."
+      },
+      {
+        "name": "intro-spread",
+        "value": "1600ms cubic ease-out",
+        "purpose": "On load the parts drift apart into their exploded stations."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "no Lenis, no scrub; parts snap seated at mid-screen; CSS durations 0.01ms",
+        "purpose": "Complete static alternative."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "table-stack",
+        "value": "599px"
+      },
+      {
+        "name": "stage-band",
+        "value": "899px"
+      },
+      {
+        "name": "nav-compact",
+        "value": "1099px"
+      }
+    ],
+    "materials": [
+      {
+        "name": "bead-blasted-aluminum",
+        "value": "#c7cbcf metalness 1 roughness 0.55 with blast roughness/bump map",
+        "purpose": "Enclosure and lid."
+      },
+      {
+        "name": "pcb-matte-black",
+        "value": "mask #1a1d1f, traces #202427, satin roughness ~0.6, gold pads #b89454 to #d4b46a, silkscreen #e8e6dc",
+        "purpose": "The mainboard. Matte black is an owner decision."
+      },
+      {
+        "name": "secure-element-anodized",
+        "value": "#d94e17 metalness 0.45 roughness 0.38",
+        "purpose": "The only saturated board part; marked SE-01 in the site faces."
+      },
+      {
+        "name": "shield-stamped-steel",
+        "value": "#b3b8bd / top #bfc4c9 metalness 1 roughness 0.22-0.34, pressed ribs, no fine texture",
+        "purpose": "Shield can. No perforation pattern: it caused moire in motion."
+      },
+      {
+        "name": "screw-zinc-bright",
+        "value": "#d4d8dc metalness 1 roughness 0.24",
+        "purpose": "Socket-cap screws, bright zinc-plated (owner decision)."
+      },
+      {
+        "name": "tamper-seal",
+        "value": "#e2531b unlit, white Barlow Condensed and mono marking",
+        "purpose": "The closing part; shares the signal orange with the secure element."
+      },
+      {
+        "name": "edge-lines",
+        "value": "#14171a at 0.3 opacity, 28 degree edge threshold",
+        "purpose": "Traces hard edges as graphite drawing lines."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per block: orange fill, graphite text.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See what I build</a>",
+      "css": ".ds-btn-primary { display: inline-block; padding: 0.85rem 1.25rem; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.95rem; text-decoration: none; background: var(--color-signal, #e2531b); color: var(--color-ink, #14171a); border: 1px solid var(--color-signal, #e2531b); border-radius: 0; transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--color-ink, #14171a); border-color: var(--color-ink, #14171a); color: var(--color-paper, #e8ebe9); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-signal-ink, #a63a0d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions beside the primary.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Connect on LinkedIn</a>",
+      "css": ".ds-btn-outline { display: inline-block; padding: 0.85rem 1.25rem; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.95rem; text-decoration: none; background: var(--color-paper, #e8ebe9); color: var(--color-ink, #14171a); border: 1px solid var(--color-ink, #14171a); border-radius: 0; transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline:hover { background: var(--color-ink, #14171a); color: var(--color-paper, #e8ebe9); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-signal-ink, #a63a0d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Graphite action: form submit and the nav LinkedIn action.",
+      "html": "<button class=\"ds-btn-solid\" type=\"button\">Send message</button>",
+      "css": ".ds-btn-solid { padding: 0.8rem 1.2rem; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.95rem; background: var(--color-ink, #14171a); color: var(--color-paper, #e8ebe9); border: 1px solid var(--color-ink, #14171a); border-radius: 0; cursor: pointer; transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-solid:hover { background: var(--color-signal-ink, #a63a0d); border-color: var(--color-signal-ink, #a63a0d); } .ds-btn-solid:focus-visible { outline: 2px solid var(--color-signal-ink, #a63a0d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Framed Field Row",
+      "kind": "input",
+      "refersTo": "field-row",
+      "description": "A ruled form row: label cell and borderless input, orange wash on focus.",
+      "html": "<div class=\"ds-form\"><div class=\"ds-row\"><label class=\"ds-label\" for=\"ds-n\">Name</label><input class=\"ds-input\" id=\"ds-n\" type=\"text\"></div><div class=\"ds-row\"><label class=\"ds-label\" for=\"ds-e\">Email</label><input class=\"ds-input\" id=\"ds-e\" type=\"email\"></div></div>",
+      "css": ".ds-form { border: 1px solid var(--color-ink, #14171a); background: var(--color-paper, #e8ebe9); } .ds-row { display: grid; grid-template-columns: 7rem 1fr; border-bottom: 1px solid var(--color-ink, #14171a); } .ds-row:last-child { border-bottom: 0; } .ds-label { padding: 0.85rem 0.9rem; border-right: 1px solid var(--color-ink, #14171a); font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; color: var(--color-ink-3, #565e66); } .ds-input { font: inherit; font-family: var(--font-sans, Barlow, sans-serif); color: var(--color-ink, #14171a); caret-color: var(--color-signal, #e2531b); background: transparent; border: 0; padding: 0.75rem 0.9rem; } .ds-input:focus-visible { outline: none; background: color-mix(in srgb, var(--color-signal, #e2531b) 8%, var(--color-paper, #e8ebe9)); }"
+    },
+    {
+      "name": "Sheet Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Hairline nav bar with sheet indicator and current-section mark.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-mark\">CN</span><span class=\"ds-sheet\">Sheet 2 of 6 <b>· Role</b></span><a class=\"ds-nav-link\" aria-current=\"location\" href=\"#\">Role</a><a class=\"ds-nav-link\" href=\"#\">Record</a><a class=\"ds-nav-link\" href=\"#\">Projects</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.25rem; height: 3.5rem; padding: 0 1.5rem; background: var(--color-paper, #e8ebe9); border-bottom: 1px solid var(--color-ink, #14171a); font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; } .ds-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--color-ink, #14171a); font-weight: 700; letter-spacing: 0; } .ds-sheet { margin-right: auto; padding-left: 1.25rem; border-left: 1px solid var(--color-ink, #14171a); font-family: var(--font-mono, monospace); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--color-ink-3, #565e66); } .ds-sheet b { font-family: var(--font-display, 'Barlow Condensed', sans-serif); font-weight: 500; font-size: 0.85rem; color: var(--color-ink, #14171a); } .ds-nav-link { color: var(--color-ink-2, #3a4148); text-decoration: none; padding: 0.25rem 0; border-bottom: 1px solid transparent; transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover { color: var(--color-ink, #14171a); border-bottom-color: var(--color-ink, #14171a); } .ds-nav-link[aria-current] { color: var(--color-signal-ink, #a63a0d); border-bottom-color: var(--color-signal, #e2531b); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-signal-ink, #a63a0d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Callout Balloon Heading",
+      "kind": "custom",
+      "refersTo": "balloon",
+      "description": "Section title led by its numbered balloon; the balloon fills orange while its part seats.",
+      "html": "<h2 class=\"ds-h2\"><span class=\"ds-balloon ds-live\">1</span><span>Security engineering</span></h2><h2 class=\"ds-h2\"><span class=\"ds-balloon\">2</span><span>Tested under attack</span></h2>",
+      "css": ".ds-h2 { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; font-family: var(--font-display, 'Barlow Condensed', sans-serif); font-weight: 700; font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: var(--color-ink, #14171a); } .ds-balloon { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--color-ink, #14171a); border-radius: 50%; font-family: var(--font-mono, monospace); font-size: 1rem; font-weight: 500; transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-balloon.ds-live { background: var(--color-signal, #e2531b); border-color: var(--color-signal, #e2531b); color: var(--color-ink, #14171a); }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block",
+      "description": "The hero drawing title block: ruled cells, display name, key/value fields.",
+      "html": "<div class=\"ds-tb\"><div class=\"ds-tb-name\">Casey<br>Nazelrod</div><div class=\"ds-tb-role\">Security Engineer <span>at</span> <em>Nori Robotics</em></div><dl class=\"ds-tb-fields\"><div><dt>Drawing</dt><dd>Exploded view</dd></div><div><dt>Sheet</dt><dd class=\"ds-num\">1 of 6</dd></div><div><dt>Rev</dt><dd class=\"ds-num\">D</dd></div></dl></div>",
+      "css": ".ds-tb { border: 1px solid var(--color-ink, #14171a); background: var(--color-paper, #e8ebe9); color: var(--color-ink, #14171a); font-family: var(--font-display, 'Barlow Condensed', sans-serif); text-transform: uppercase; } .ds-tb-name { padding: 1.25rem 1.5rem 1rem; font-weight: 700; font-size: 4rem; line-height: 0.88; letter-spacing: -0.02em; border-bottom: 1px solid var(--color-ink, #14171a); } .ds-tb-role { padding: 0.9rem 1.5rem; font-weight: 600; font-size: 1.5rem; line-height: 1.2; border-bottom: 1px solid var(--color-ink, #14171a); } .ds-tb-role span { color: var(--color-ink-3, #565e66); font-weight: 500; } .ds-tb-role em { font-style: normal; color: var(--color-signal-ink, #a63a0d); } .ds-tb-fields { display: grid; grid-template-columns: auto auto 1fr; margin: 0; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.06em; } .ds-tb-fields div { padding: 0.6rem 1.5rem 0.7rem; } .ds-tb-fields div + div { border-left: 1px solid var(--color-ink, #14171a); } .ds-tb-fields dt { font-weight: 600; font-size: 0.8rem; color: var(--color-ink-3, #565e66); } .ds-tb-fields dd { margin: 0.15rem 0 0; } .ds-num { font-family: var(--font-mono, monospace); font-size: 0.78rem; letter-spacing: 0.02em; }"
+    },
+    {
+      "name": "Status Stamp",
+      "kind": "chip",
+      "refersTo": "status-stamp",
+      "description": "Ruled mono stamp for credential status; dashed when expired.",
+      "html": "<span class=\"ds-stamp ds-live\">In progress</span> <span class=\"ds-stamp\">Active</span> <span class=\"ds-stamp ds-spent\">Expired</span>",
+      "css": ".ds-stamp { display: inline-block; font-family: var(--font-mono, monospace); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.45rem; border: 1px solid currentColor; color: var(--color-ink, #14171a); } .ds-stamp.ds-live { color: var(--color-signal-ink, #a63a0d); } .ds-stamp.ds-spent { color: var(--color-ink-3, #565e66); border-style: dashed; }"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "card",
+      "refersTo": "table",
+      "description": "Framed table with condensed column heads and a washed current row.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Role</th><th>When</th></tr></thead><tbody><tr class=\"ds-current\"><th>Security Engineer</th><td class=\"ds-when\">Nov 2026 – Present</td></tr><tr><th>Software Intern</th><td class=\"ds-when\">May 2026 – Aug 2026</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: collapse; border: 1px solid var(--color-ink, #14171a); background: var(--color-paper, #e8ebe9); font-family: var(--font-sans, Barlow, sans-serif); } .ds-table thead th { font-family: var(--font-display, 'Barlow Condensed', sans-serif); font-weight: 600; letter-spacing: 0.06em; font-size: 0.8rem; text-transform: uppercase; color: var(--color-ink-3, #565e66); text-align: left; padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--color-ink, #14171a); } .ds-table tbody th, .ds-table td { padding: 0.8rem 0.9rem; text-align: left; border-bottom: 1px solid var(--color-grid, #d3d8d6); font-weight: 600; } .ds-table td { color: var(--color-ink-2, #3a4148); font-weight: 400; } .ds-when { font-family: var(--font-mono, monospace); font-size: 0.8rem; white-space: nowrap; } .ds-current th, .ds-current td { background: color-mix(in srgb, var(--color-signal, #e2531b) 9%, var(--color-paper, #e8ebe9)); } .ds-current .ds-when { color: var(--color-signal-ink, #a63a0d); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Assembly Drawing",
+    "overview": "The whole site is one engineering sheet. A cool drafting-film ground carries a faint two-weight grid; graphite linework sits at one pixel; numbered callout balloons and leader lines tie the text to a physically lit 3D security module that assembles as the visitor scrolls. Each section is a sheet of the drawing and seats one part: the secure element, the shield can, the mainboard, the enclosure lid, and last the screws and tamper seal. The content column on the left reads like the drawing's notes and title block; the module on the right is the drawing.\n\nDensity is that of a well-kept drawing: ruled frames, tables and title-block cells instead of floating cards, condensed uppercase lettering for everything that names or labels, and a calm humanist sans for reading. Color is almost entirely graphite on film and brushed or bead-blasted metal. One anodized safety orange marks the security-bearing parts and the live state, and nothing else is saturated.\n\nMotion is mechanical, never theatrical. Scroll scrubs the assembly, the scene follows with critically damped smoothing, and parts travel and seat on a smootherstep curve with zero velocity at both ends. There is no bounce, no glow and no shader spectacle. The owner rejected the dark-shader-blob portfolio and the hacker-terminal costume, and rejected a hex-key tool in the scene as goofy.",
+    "keyCharacteristics": [
+      "Drafting film ground with a 32px minor and 160px major grid, plus a hairline sheet border inset from the viewport on desktop.",
+      "One-pixel ink rules frame every container; corners are square, and only the callout balloons are round.",
+      "Barlow Condensed for display and every label and control; Barlow for prose; JetBrains Mono only for numbers.",
+      "A real three.js module: bead-blasted aluminum, a matte black PCB, stamped steel, bright zinc-plated screws, and an orange secure element.",
+      "Scroll-scrubbed assembly with a damped follow and smootherstep seating; a complete static state under reduced motion and without WebGL."
+    ],
+    "rules": [
+      {
+        "name": "The One Saturated Part Rule",
+        "body": "Orange marks what is secure or what is live: the secure element, the tamper seal, the seating part's balloon and leader, the active nav link, the primary action. Every other material is graphite, metal or matte black. If a new element wants orange, it must be the live state or the primary action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Oranges Rule",
+        "body": "The bright orange fills; the deep orange writes. Never set body-size text in the bright orange on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers-Only Mono Rule",
+        "body": "Monospace is for numbers: dates, sheet, part and revision numbers, and status stamps. Every label, control and part name is Barlow Condensed. Owner decision.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Lettering Rule",
+        "body": "Anything that names (headings, labels, controls) is uppercase condensed lettering; anything that is read (prose, descriptions, table body) stays sentence case in Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sheet Per Part Rule",
+        "body": "One section seats one part. A new section adds a stage and a part; it never shares one.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Depth belongs to the model, never to the page. Interface elements get frames, not shadows or glows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Frame Rule",
+        "body": "No radius on any surface or control. Circles appear only as callout balloons and leader dots.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do frame every container with a one-pixel ink rule on film and divide it internally with rules, like a title block.",
+      "Do reserve safety orange for the secure element, the tamper seal, the live state and the primary action; write orange text only in deep orange.",
+      "Do set every label and control in uppercase Barlow Condensed, and use JetBrains Mono only for numbers with tabular figures.",
+      "Do give each new section its own part and stage, numbered in its balloon and in the nav's sheet indicator.",
+      "Do seat parts with a damped follow and smootherstep easing, and keep a complete static state for reduced motion and no WebGL.",
+      "Do keep the PCB matte black and the screws bright zinc-plated."
+    ],
+    "donts": [
+      "Don't put a fine texture pattern on the shield can or any other moving part; a perforation texture shimmered into moiré in motion.",
+      "Don't add a hex key or any tool to the scene.",
+      "Don't add shadows, glows or rounded corners to interface elements; depth lives in the 3D model.",
+      "Don't introduce a second saturated color, on the page or in the module.",
+      "Don't use bounce or overshoot easing.",
+      "Don't describe the owner's projects as security tooling."
+    ]
+  }
+}

@@ -1,126 +1,243 @@
 <script lang="ts">
 	import { hero } from '$lib/data/hero';
-	import ScrollCue from '$lib/components/ScrollCue.svelte';
-	import HeroBloom from '$lib/components/HeroBloom.svelte';
+	import { stages } from '$lib/data/assembly';
+	import { tour } from '$lib/assembly/scroll.svelte';
 
-	const CHAR_DELAY_MS = 10;
-	const LINE_PAUSE_MS = 100;
-	const FINAL_PAUSE_MS = 150;
-
-	let displayedBootLines = $state<string[]>([]);
-	let bootComplete = $state(false);
-
-	function prefersReducedMotion() {
-		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	}
-
-	function sleep(ms: number) {
-		return new Promise((resolve) => setTimeout(resolve, ms));
-	}
-
-	function scrollToSoftware() {
-		document
-			.getElementById('software')
-			?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-	}
-
-	$effect(() => {
-		if (prefersReducedMotion()) {
-			bootComplete = true;
-			return;
-		}
-
-		let cancelled = false;
-		// Plain (non-reactive) accumulator — reading $state here instead would make this
-		// effect depend on displayedBootLines, and writing to it would then re-trigger
-		// the very effect that's writing it.
-		const lines: string[] = [];
-
-		async function typeLine(line: string) {
-			for (let i = 1; i <= line.length; i++) {
-				if (cancelled) return;
-				lines[lines.length - 1] = line.slice(0, i);
-				displayedBootLines = [...lines];
-				await sleep(CHAR_DELAY_MS);
-			}
-		}
-
-		async function run() {
-			for (const line of hero.bootLines) {
-				if (cancelled) return;
-				lines.push('');
-				await typeLine(line);
-				await sleep(LINE_PAUSE_MS);
-			}
-			await sleep(FINAL_PAUSE_MS);
-			if (!cancelled) bootComplete = true;
-		}
-
-		run();
-
-		return () => {
-			cancelled = true;
-		};
-	});
+	const [first, last] = hero.name.split(' ');
 </script>
 
-<section id="hero" class="relative flex min-h-screen flex-col justify-center p-8">
-	<div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-12">
-		<div class="min-w-0 flex-1">
-			<div aria-hidden="true" class="mb-4 font-mono text-sm text-green-bright">
-				{#each displayedBootLines as line, i (i)}
-					<p class="glitch-hover">{line}</p>
-				{/each}
-			</div>
-
-			<div
-				inert={!bootComplete}
-				class="transition-opacity duration-500 motion-reduce:transition-none {bootComplete
-					? 'opacity-100'
-					: 'opacity-0'}"
+<section id="top" class="hero" aria-labelledby="hero-name">
+	<div class="block" data-hero="block">
+		<h1 id="hero-name" data-hero="name">
+			<span class="line"><span>{first}</span></span>
+			<span class="line"><span>{last}</span></span>
+		</h1>
+		<p class="role" data-hero="role">
+			{hero.title} <span class="at">at</span> <span class="org">{hero.org}</span>
+		</p>
+		<p class="lead" data-hero="lead">{hero.lead}</p>
+		<div class="actions" data-hero="actions">
+			<a class="primary" href="#projects">See what I build</a>
+			<a class="secondary" href={hero.linkedinUrl} target="_blank" rel="noopener noreferrer"
+				>Connect on LinkedIn</a
 			>
-				<h1 class="glitch-hover font-sans text-3xl font-bold sm:text-4xl">
-					{hero.name}
-				</h1>
-				<p class="mt-2 font-mono text-lg text-green-bright">{hero.title}</p>
-				<hr class="mt-4 w-32 border-t border-text-muted" />
-
-				<div class="mt-8 flex flex-wrap items-center gap-4 font-mono text-sm">
-					<button
-						type="button"
-						class="btn-shadow-hover border border-green px-4 py-2 text-green-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-						onclick={scrollToSoftware}
-					>
-						View Projects
-					</button>
-					<a
-						href={hero.resumeUrl}
-						class="text-text underline-offset-4 hover:text-green-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-					>
-						Resume
-					</a>
-					<a
-						href={hero.githubUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-text underline-offset-4 hover:text-green-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-					>
-						GitHub
-					</a>
-					<a
-						href={hero.linkedinUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-text underline-offset-4 hover:text-green-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-					>
-						LinkedIn
-					</a>
-				</div>
-			</div>
 		</div>
-
-		<HeroBloom />
+		<dl class="fields tabular" data-hero="fields">
+			<div>
+				<dt>Drawing</dt>
+				<dd>Exploded view</dd>
+			</div>
+			<div>
+				<dt>Sheet</dt>
+				<dd class="num">1 of {stages.length + 1}</dd>
+			</div>
+			<div>
+				<dt>Rev</dt>
+				<dd class="num">D</dd>
+			</div>
+			<div>
+				<dt>Elsewhere</dt>
+				<dd>
+					<a href={hero.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+					<span aria-hidden="true">/</span>
+					<a href={hero.resumeUrl} target="_blank" rel="noopener">Resume</a>
+				</dd>
+			</div>
+		</dl>
 	</div>
-
-	<ScrollCue />
+	<button
+		type="button"
+		class="cue"
+		data-hero="cue"
+		onclick={(e) => {
+			e.stopPropagation();
+			tour.play();
+		}}
+	>
+		Scroll to assemble <span class="arrow" aria-hidden="true">↓</span>
+	</button>
 </section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: 6rem 0 4.5rem;
+	}
+	.block {
+		border: 1px solid var(--color-ink);
+		background: var(--color-paper);
+	}
+	h1 {
+		margin: 0;
+		padding: 1.25rem 1.5rem 1rem;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(3.5rem, 6.4vw, 6rem);
+		line-height: 0.88;
+		letter-spacing: -0.02em;
+		text-transform: uppercase;
+		border-bottom: 1px solid var(--color-ink);
+	}
+	h1 .line {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.04em;
+	}
+	h1 .line > span {
+		display: block;
+	}
+	.role {
+		margin: 0;
+		padding: 0.9rem 1.5rem;
+		border-bottom: 1px solid var(--color-ink);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.5rem;
+		line-height: 1.2;
+		text-transform: uppercase;
+		letter-spacing: 0.01em;
+	}
+	.at {
+		color: var(--color-ink-3);
+		font-weight: 500;
+	}
+	.org {
+		color: var(--color-signal-ink);
+	}
+	.lead {
+		margin: 0;
+		padding: 1rem 1.5rem 1.25rem;
+		max-width: 60ch;
+		color: var(--color-ink-2);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		padding: 0 1.5rem 1.5rem;
+	}
+	.actions a {
+		padding: 0.85rem 1.25rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.95rem;
+		text-transform: uppercase;
+		text-decoration: none;
+		border: 1px solid var(--color-ink);
+		transition:
+			background 200ms var(--ease-settle),
+			color 200ms var(--ease-settle);
+	}
+	.primary {
+		background: var(--color-signal);
+		border-color: var(--color-signal) !important;
+		color: var(--color-ink);
+	}
+	.primary:hover {
+		background: var(--color-ink);
+		border-color: var(--color-ink) !important;
+		color: var(--color-paper);
+	}
+	.secondary {
+		color: var(--color-ink);
+	}
+	.secondary:hover {
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+	.fields {
+		display: grid;
+		grid-template-columns: auto auto auto 1fr;
+		margin: 0;
+		border-top: 1px solid var(--color-ink);
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+	}
+	.fields div {
+		padding: 0.6rem 1.5rem 0.7rem;
+	}
+	.fields div + div {
+		border-left: 1px solid var(--color-ink);
+	}
+	dt {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.75rem;
+		color: var(--color-ink-3);
+	}
+	dd {
+		margin: 0.15rem 0 0;
+		white-space: nowrap;
+		color: var(--color-ink);
+	}
+	dd.num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.02em;
+	}
+	dd a {
+		color: inherit;
+	}
+	dd a:hover {
+		color: var(--color-signal-ink);
+	}
+	.cue {
+		position: absolute;
+		bottom: 1.25rem;
+		left: 0;
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		color: var(--color-ink-3);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		transition: color 200ms var(--ease-settle);
+	}
+	.cue:hover,
+	.cue:focus-visible {
+		color: var(--color-ink);
+	}
+	.arrow {
+		display: inline-block;
+		transition: transform 300ms var(--ease-settle);
+	}
+	.cue:hover .arrow {
+		transform: translateY(3px);
+	}
+
+	@media (max-width: 899px) {
+		.hero {
+			min-height: auto;
+			padding: 2rem 0 4rem;
+		}
+		.fields {
+			grid-template-columns: 1fr 1fr;
+		}
+		.fields div:nth-child(odd) {
+			border-left: 0;
+		}
+		.fields div:nth-child(-n + 2) {
+			border-bottom: 1px solid var(--color-ink);
+		}
+		.cue {
+			display: none;
+		}
+	}
+</style>

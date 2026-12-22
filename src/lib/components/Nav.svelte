@@ -1,139 +1,206 @@
 <script lang="ts">
-	const SECTION_IDS = ['hero', 'about', 'software', 'cybersecurity'] as const;
-	type SectionId = (typeof SECTION_IDS)[number];
+	import { hero } from '$lib/data/hero';
+	import { stages } from '$lib/data/assembly';
+	import { assembly } from '$lib/assembly/scroll.svelte';
 
-	const LINKS: { id: SectionId; label: string }[] = [
-		{ id: 'about', label: 'About' },
-		{ id: 'software', label: 'Software' },
-		{ id: 'cybersecurity', label: 'Cybersecurity' }
-	];
-
-	let activeSection = $state<SectionId>('hero');
-	let dockedNav = $state(false);
-	let mobileMenuOpen = $state(false);
-
-	function prefersReducedMotion() {
-		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	}
-
-	function scrollToSection(id: SectionId | 'hero') {
-		const el = document.getElementById(id);
-		if (!el) return;
-		el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-		const url = id === 'hero' ? location.pathname + location.search : `#${id}`;
-		history.pushState(null, '', url);
-		mobileMenuOpen = false;
-	}
-
-	$effect(() => {
-		const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-			(el): el is HTMLElement => el !== null
-		);
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					if (entry.isIntersecting) {
-						activeSection = entry.target.id as SectionId;
-					}
-				}
-			},
-			{ rootMargin: '-45% 0px -45% 0px', threshold: 0 }
-		);
-
-		for (const section of sections) observer.observe(section);
-
-		return () => observer.disconnect();
-	});
-
-	$effect(() => {
-		function onScroll() {
-			dockedNav = window.scrollY > 10;
-		}
-		onScroll();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
-	});
-
-	$effect(() => {
-		if (!mobileMenuOpen) return;
-		const previousOverflow = document.body.style.overflow;
-		document.body.style.overflow = 'hidden';
-		return () => {
-			document.body.style.overflow = previousOverflow;
-		};
-	});
+	let open = $state(false);
+	const sheet = $derived(assembly.active + 2); // the hero is sheet 1
+	const sheetLabel = $derived(
+		assembly.active < 0 ? 'Exploded view' : stages[assembly.active].label
+	);
 </script>
 
-<nav
-	class="fixed inset-x-0 top-0 z-50 py-4 transition-colors duration-200 motion-reduce:transition-none {dockedNav
-		? 'border-b border-green bg-surface'
-		: 'border-b border-transparent bg-transparent'}"
->
-	<div class="mx-auto flex max-w-6xl items-center justify-between px-6">
-		<button
-			type="button"
-			class="glitch-hover font-mono text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-			onclick={() => scrollToSection('hero')}
-		>
-			casey@nazelrod:~$
-		</button>
+<header class="nav">
+	<a class="mark" href="#top" aria-label="{hero.name}, back to top">
+		<span class="initials">CN</span>
+		<span class="who">{hero.name}</span>
+	</a>
 
-		<ul class="hidden items-center gap-6 font-mono text-sm md:flex">
-			{#each LINKS as link (link.id)}
+	<p class="sheet tabular">
+		Sheet {sheet} of {stages.length + 1}
+		<span class="sheet-label"><span aria-hidden="true">·</span> {sheetLabel}</span>
+	</p>
+
+	<nav id="nav-sections" aria-label="Sections" class:open>
+		<ul>
+			{#each stages as s, i (s.sectionId)}
 				<li>
 					<a
-						href="#{link.id}"
-						aria-current={activeSection === link.id ? 'page' : undefined}
-						class="glitch-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright {activeSection ===
-						link.id
-							? 'text-green-bright'
-							: 'text-text'}"
-						onclick={(e) => {
-							e.preventDefault();
-							scrollToSection(link.id);
-						}}
+						href="#{s.sectionId}"
+						aria-current={assembly.active === i ? 'location' : undefined}
+						onclick={() => (open = false)}>{s.label}</a
 					>
-						{#if activeSection === link.id}<span aria-hidden="true" class="mr-1">&gt;</span
-							>{/if}{link.label}
-					</a>
 				</li>
 			{/each}
 		</ul>
+	</nav>
 
-		<button
-			type="button"
-			class="font-mono text-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright md:hidden"
-			aria-expanded={mobileMenuOpen}
-			aria-controls="mobile-nav-overlay"
-			onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-		>
-			{mobileMenuOpen ? 'close' : 'menu'}
-		</button>
-	</div>
-</nav>
+	<a class="linkedin" href={hero.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
 
-{#if mobileMenuOpen}
-	<div
-		id="mobile-nav-overlay"
-		class="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-surface md:hidden"
+	<button
+		class="menu"
+		type="button"
+		aria-expanded={open}
+		aria-controls="nav-sections"
+		onclick={() => (open = !open)}
 	>
-		{#each LINKS as link (link.id)}
-			<a
-				href="#{link.id}"
-				aria-current={activeSection === link.id ? 'page' : undefined}
-				class="glitch-hover font-mono text-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright {activeSection ===
-				link.id
-					? 'text-green-bright'
-					: 'text-text'}"
-				onclick={(e) => {
-					e.preventDefault();
-					scrollToSection(link.id);
-				}}
-			>
-				{#if activeSection === link.id}<span aria-hidden="true" class="mr-1">&gt;</span
-					>{/if}{link.label}
-			</a>
-		{/each}
-	</div>
-{/if}
+		{open ? 'Close' : 'Menu'}
+	</button>
+</header>
+
+<style>
+	.nav {
+		position: fixed;
+		inset: 0 0 auto 0;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		height: 3.5rem;
+		padding: 0 1.5rem;
+		background: var(--color-paper);
+		border-bottom: 1px solid var(--color-ink);
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+	}
+	a {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.mark {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.initials {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--color-ink);
+		font-family: var(--font-display);
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0;
+	}
+	.sheet {
+		margin: 0 auto 0 0;
+		padding-left: 1.5rem;
+		border-left: 1px solid var(--color-ink);
+		color: var(--color-ink-3);
+	}
+	.sheet {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+	}
+	.sheet-label {
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		color: var(--color-ink);
+	}
+	ul {
+		display: flex;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	nav a {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		color: var(--color-ink-2);
+		padding: 0.25rem 0;
+		border-bottom: 1px solid transparent;
+		transition:
+			color 200ms var(--ease-settle),
+			border-color 200ms var(--ease-settle);
+	}
+	nav a:hover {
+		color: var(--color-ink);
+		border-bottom-color: var(--color-ink);
+	}
+	nav a[aria-current] {
+		color: var(--color-signal-ink);
+		border-bottom-color: var(--color-signal);
+	}
+	.linkedin {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		padding: 0.55rem 0.9rem;
+		background: var(--color-ink);
+		color: var(--color-paper);
+		transition: background 200ms var(--ease-settle);
+	}
+	.linkedin:hover {
+		background: var(--color-signal-ink);
+	}
+	.menu {
+		display: none;
+		font: inherit;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: inherit;
+		letter-spacing: inherit;
+		background: none;
+		border: 1px solid var(--color-ink);
+		color: var(--color-ink);
+		padding: 0.5rem 0.75rem;
+		cursor: pointer;
+	}
+
+	@media (max-width: 1099px) {
+		.who {
+			display: none;
+		}
+	}
+	@media (max-width: 899px) {
+		.nav {
+			gap: 0.75rem;
+			padding: 0 1rem;
+		}
+		.sheet {
+			padding-left: 0.75rem;
+		}
+		.menu {
+			display: block;
+		}
+		nav {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			background: var(--color-paper);
+			border-bottom: 1px solid var(--color-ink);
+		}
+		nav.open {
+			display: block;
+		}
+		ul {
+			flex-direction: column;
+			gap: 0;
+		}
+		nav a {
+			display: block;
+			padding: 1rem;
+			border-bottom: 1px solid var(--color-grid);
+		}
+	}
+	@media (max-width: 479px) {
+		.sheet-label {
+			display: none;
+		}
+	}
+</style>

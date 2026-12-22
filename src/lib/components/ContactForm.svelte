@@ -47,48 +47,42 @@
 </script>
 
 {#if status === 'success'}
-	<p class="font-mono text-sm text-green-bright" role="status">
-		$ message sent — thanks, {name || 'friend'}. I'll get back to you soon.
-	</p>
+	<p class="done" role="status">Message sent. Thanks, {name || 'friend'}; I'll reply soon.</p>
 {:else}
-	<form class="max-w-md space-y-4 font-mono text-sm" onsubmit={handleSubmit}>
-		<div>
-			<label for="contact-name" class="block text-text-muted">Name</label>
+	<form data-reveal="form" onsubmit={handleSubmit} aria-busy={status === 'submitting'}>
+		<div class="row">
+			<label for="contact-name">Name</label>
 			<input
 				id="contact-name"
 				type="text"
 				required
+				autocomplete="name"
 				bind:value={name}
 				disabled={status === 'submitting'}
-				class="mt-1 w-full border border-green bg-transparent px-3 py-2 text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
 			/>
 		</div>
-
-		<div>
-			<label for="contact-email" class="block text-text-muted">Email</label>
+		<div class="row">
+			<label for="contact-email">Email</label>
 			<input
 				id="contact-email"
 				type="email"
 				required
+				autocomplete="email"
 				bind:value={email}
 				disabled={status === 'submitting'}
-				class="mt-1 w-full border border-green bg-transparent px-3 py-2 text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
 			/>
 		</div>
-
-		<div>
-			<label for="contact-message" class="block text-text-muted">Message</label>
+		<div class="row">
+			<label for="contact-message">Message</label>
 			<textarea
 				id="contact-message"
 				required
 				rows="4"
 				bind:value={message}
-				disabled={status === 'submitting'}
-				class="mt-1 w-full border border-green bg-transparent px-3 py-2 text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-			></textarea>
+				disabled={status === 'submitting'}></textarea>
 		</div>
 
-		<div class="hidden" aria-hidden="true">
+		<div class="trap" aria-hidden="true">
 			<label for="contact-website">Website</label>
 			<input
 				id="contact-website"
@@ -99,16 +93,95 @@
 			/>
 		</div>
 
-		<button
-			type="submit"
-			disabled={status === 'submitting'}
-			class="btn-shadow-hover border border-green-bright px-4 py-2 text-green-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-		>
-			{status === 'submitting' ? 'Sending…' : 'Send'}
-		</button>
-
-		{#if status === 'error'}
-			<p class="text-purple" role="alert">{errorMessage}</p>
-		{/if}
+		<div class="foot">
+			<button type="submit" disabled={status === 'submitting'}>
+				{status === 'submitting' ? 'Sending…' : 'Send message'}
+			</button>
+			{#if status === 'error'}
+				<p class="error" role="alert">{errorMessage}</p>
+			{/if}
+		</div>
 	</form>
 {/if}
+
+<style>
+	form {
+		border: 1px solid var(--color-ink);
+		background: var(--color-paper);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: 7rem 1fr;
+		border-bottom: 1px solid var(--color-ink);
+	}
+	label {
+		padding: 0.85rem 0.9rem;
+		border-right: 1px solid var(--color-ink);
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		color: var(--color-ink-3);
+	}
+	input,
+	textarea {
+		font: inherit;
+		color: var(--color-ink);
+		caret-color: var(--color-signal);
+		background: transparent;
+		border: 0;
+		padding: 0.75rem 0.9rem;
+		resize: vertical;
+	}
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: none;
+		background: color-mix(in srgb, var(--color-signal) 8%, var(--color-paper));
+	}
+	input:disabled,
+	textarea:disabled {
+		color: var(--color-ink-3);
+	}
+	.trap {
+		display: none;
+	}
+	.foot {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.9rem;
+	}
+	button {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.95rem;
+		text-transform: uppercase;
+		padding: 0.8rem 1.2rem;
+		background: var(--color-ink);
+		color: var(--color-paper);
+		border: 1px solid var(--color-ink);
+		cursor: pointer;
+		transition: background 200ms var(--ease-settle);
+	}
+	button:hover:not(:disabled) {
+		background: var(--color-signal-ink);
+		border-color: var(--color-signal-ink);
+	}
+	button:disabled {
+		cursor: progress;
+		opacity: 0.7;
+	}
+	.error {
+		margin: 0;
+		color: var(--color-signal-ink);
+		font-size: 0.95rem;
+	}
+	.done {
+		margin: 0;
+		padding: 1rem 0.9rem;
+		border: 1px solid var(--color-ink);
+		font-weight: 500;
+	}
+</style>

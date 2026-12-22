@@ -24,3 +24,11 @@ vite.config.ts.timestamp-*
 
 # rodney (local browser-automation session data)
 /.rodney/
+
+# impeccable runtime state
+.impeccable/tmp/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/hook.cache.json
+.impeccable/review/
+.impeccable/config.local.json
