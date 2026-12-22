@@ -98,11 +98,11 @@
 	tbody th a {
 		display: inline-block;
 		margin-top: 0.35rem;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 400;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
-		letter-spacing: 0.04em;
 		color: var(--color-ink);
 		text-decoration-color: var(--color-signal);
 	}

@@ -28,11 +28,11 @@
 			</div>
 			<div>
 				<dt>Sheet</dt>
-				<dd>1 of {stages.length + 1}</dd>
+				<dd class="num">1 of {stages.length + 1}</dd>
 			</div>
 			<div>
 				<dt>Rev</dt>
-				<dd>D</dd>
+				<dd class="num">D</dd>
 			</div>
 			<div>
 				<dt>Elsewhere</dt>
@@ -140,10 +140,11 @@
 		grid-template-columns: auto auto auto 1fr;
 		margin: 0;
 		border-top: 1px solid var(--color-ink);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
-		letter-spacing: 0.04em;
 	}
 	.fields div {
 		padding: 0.6rem 1.5rem 0.7rem;
@@ -162,6 +163,11 @@
 		margin: 0.15rem 0 0;
 		white-space: nowrap;
 		color: var(--color-ink);
+	}
+	dd.num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.02em;
 	}
 	dd a {
 		color: inherit;

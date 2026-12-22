@@ -146,7 +146,7 @@ function pcbTextures(layout: PcbLayout) {
 	const metal = canvas(W, H);
 	const rand = prng(11);
 
-	col.ctx.fillStyle = '#132820';
+	col.ctx.fillStyle = '#1a1d1f';
 	col.ctx.fillRect(0, 0, W, H);
 	for (let i = 0; i < 9000; i++) {
 		col.ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.018)' : 'rgba(0,0,0,0.05)';
@@ -166,7 +166,7 @@ function pcbTextures(layout: PcbLayout) {
 
 	// Ground pour along two edges.
 	both((ctx, layer) => {
-		ctx.fillStyle = layer === 'col' ? '#183529' : '#2c2c2c';
+		ctx.fillStyle = layer === 'col' ? '#202427' : '#2c2c2c';
 		ctx.fillRect(40, H - 260, W * 0.42, 220);
 		ctx.fillRect(W - 300, 60, 240, H * 0.45);
 	});
@@ -174,7 +174,7 @@ function pcbTextures(layout: PcbLayout) {
 	// Routed traces: buses that leave the MCU and secure element and turn at 45°.
 	const route = (pts: [number, number][], width: number) =>
 		both((ctx, layer) => {
-			ctx.strokeStyle = layer === 'col' ? '#1f4434' : '#5a5a5a';
+			ctx.strokeStyle = layer === 'col' ? '#2b3034' : '#5a5a5a';
 			ctx.lineWidth = width;
 			ctx.lineJoin = 'round';
 			ctx.lineCap = 'round';
@@ -498,7 +498,7 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 	const solder = std({ color: '#d7d9db', metalness: 1, roughness: 0.25 });
 	const gold = std({ color: '#d9b35e', metalness: 1, roughness: 0.25 });
 	const plastic = std({ color: '#16181a', roughness: 0.7 });
-	const sleeve = std({ color: '#1d2a44', roughness: 0.5 });
+	const sleeve = std({ color: '#33373b', roughness: 0.5 });
 	const pcbEdge = std({ color: '#b8a27a', roughness: 0.8 });
 
 	const root = new THREE.Group();

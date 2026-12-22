@@ -60,9 +60,10 @@
 		padding: 0 1.5rem;
 		background: var(--color-paper);
 		border-bottom: 1px solid var(--color-ink);
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 	}
 	a {
@@ -91,7 +92,16 @@
 		border-left: 1px solid var(--color-ink);
 		color: var(--color-ink-3);
 	}
+	.sheet {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+	}
 	.sheet-label {
+		font-family: var(--font-display);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		color: var(--color-ink);
 	}
 	ul {
