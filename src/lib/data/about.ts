@@ -19,6 +19,11 @@ export const about: AboutContent = {
 	currentlyBuilding: 'a full agentic development suite (Hermes agent)',
 	experience: [
 		{
+			role: 'Security Engineer',
+			org: 'Nori Robotics',
+			startDate: '2026-11-15'
+		},
+		{
 			role: 'Software Engineering Intern',
 			org: 'InvitaHealth',
 			startDate: '2026-06-01'

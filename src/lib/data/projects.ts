@@ -19,8 +19,7 @@ export interface Project {
 	};
 	year: number | string; // required, shown on every card (e.g. 2025 or "2025 – Present" for ongoing work)
 }
-// No `featured` tier — unnecessary at 2-project launch scale (CivSail, Nexus);
-// both render equal-weight in one grid.
+// No `featured` tier — every project renders equal-weight in one grid.
 
 export const projects: Project[] = [
 	{
@@ -45,23 +44,44 @@ export const projects: Project[] = [
 		year: '2025 – Present'
 	},
 	{
-		slug: 'nexus',
-		title: 'Nexus',
+		slug: 'secretary',
+		title: 'Secretary',
 		summary:
-			'A web server that exposes local virtual machines over VNC — connect to a VM straight from the browser.',
+			'A personal secretary for Claude Code — briefings, inbox, calendar, follow-ups and contacts, kept in an Obsidian vault.',
 		description:
-			'Nexus streams a VNC connection to a local virtual machine into the browser via noVNC, so you can access ' +
-			'and control a VM through a website instead of a dedicated VNC client.',
-		techStack: ['SvelteKit', 'TypeScript', 'noVNC'],
+			'A Claude Code plugin that turns mail and calendar access into a daily routine: morning briefings, inbox triage, ' +
+			"calendar planning, meeting notes, follow-ups and expenses, all stored as Markdown in the user's own vault. " +
+			'Outbound actions are off by default and enforced by a hook on every tool call.',
+		techStack: ['TypeScript', 'Node.js', 'Claude Code', 'Obsidian'],
 		images: [
 			{
-				src: 'projects/nexus/1.png',
-				alt: 'Placeholder cover image representing the Nexus project (real screenshot pending)'
+				src: 'projects/secretary/1.png',
+				alt: "Secretary dashboard's Today page showing a day dial of calendar blocks, the current block, and the morning briefing"
 			}
 		],
 		links: {
-			repo: 'https://github.com/cwnaze/Nexus-Web-Server'
+			repo: 'https://github.com/cwnaze/claude-secretary'
 		},
-		year: '2024 – 2025'
+		year: '2026 – Present'
+	},
+	{
+		slug: 'engram',
+		title: 'engram',
+		summary:
+			'Turns an Obsidian vault into narrated, animated lessons with guided practice and spaced repetition.',
+		description:
+			'engram generates a lesson from any note: a narrated motion-graphics video with prediction prompts and quick checks, ' +
+			'guided step-by-step problems with tiered hints, then SM-2 spaced-repetition review across every lesson.',
+		techStack: ['Python', 'JavaScript', 'Claude API'],
+		images: [
+			{
+				src: 'projects/engram/1.png',
+				alt: 'engram banner with the tagline "See it. Do it. Remember it." over sketches of a vector, a tree, and a curve'
+			}
+		],
+		links: {
+			repo: 'https://github.com/cwnaze/engram'
+		},
+		year: '2026 – Present'
 	}
 ];

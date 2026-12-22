@@ -30,7 +30,8 @@ export const certifications: Certification[] = [
 		name: 'CompTIA Security+',
 		issuer: 'CompTIA',
 		issueDate: '2023-09-01',
-		status: 'active',
+		expiryDate: '2026-09-01',
+		status: 'expired',
 		credentialId: 'HXVE0DKTGEV114S0',
 		verifyUrl: 'https://www.certmetrics.com/comptia/public/verification.aspx?code=HXVE0DKTGEV114S0'
 	},
@@ -39,7 +40,8 @@ export const certifications: Certification[] = [
 		name: 'CompTIA Network+',
 		issuer: 'CompTIA',
 		issueDate: '2021-09-01',
-		status: 'active',
+		expiryDate: '2024-09-01',
+		status: 'expired',
 		credentialId: 'YZ5XJ2RN43FE1KWL',
 		verifyUrl: 'https://www.certmetrics.com/comptia/public/verification.aspx?code=YZ5XJ2RN43FE1KWL'
 	},
