@@ -115,15 +115,20 @@
 			{/each}
 		</svg>
 		{#each labels as a (a.stage)}
-			<div
+			<!-- Each label jumps to the section that seats its part. The stage is hidden
+			     from assistive tech and out of the tab order; the nav carries the same
+			     links for keyboard and screen-reader users. -->
+			<a
 				class="callout"
+				href="#{stages[a.stage].sectionId}"
+				tabindex="-1"
 				class:live={assembly.active === a.stage}
 				class:seated={assembly.stage[a.stage] >= 0.98}
 				style="transform: translate({labelX}px, {a.ly - 15}px)"
 			>
 				<span class="balloon">{a.stage + 1}</span>
 				<span class="name">{stages[a.stage].part}</span>
-			</div>
+			</a>
 		{/each}
 	{:else}
 		<!-- No WebGL: the same module as a static exploded line drawing. -->
@@ -195,7 +200,34 @@
 		text-transform: uppercase;
 		color: var(--color-ink-2);
 		white-space: nowrap;
+		text-decoration: none;
 		will-change: transform;
+		pointer-events: auto;
+		cursor: pointer;
+	}
+	.callout .name {
+		text-decoration: underline 1px transparent;
+		text-underline-offset: 0.3em;
+		transition:
+			color 200ms var(--ease-settle),
+			text-decoration-color 200ms var(--ease-settle);
+	}
+	.callout:hover .name {
+		color: var(--color-ink);
+		text-decoration-color: currentColor;
+	}
+	.callout:hover .balloon {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+	.callout.live:hover .name {
+		color: var(--color-signal-ink);
+	}
+	.callout.live:hover .balloon {
+		background: var(--color-signal);
+		border-color: var(--color-signal);
+		color: var(--color-ink);
 	}
 	.balloon {
 		font-family: var(--font-mono);
