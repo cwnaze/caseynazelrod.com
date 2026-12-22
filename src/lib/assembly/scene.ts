@@ -828,8 +828,8 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 		[0.665, 0, 0.03, 1.36],
 		[-0.665, 0, 0.03, 1.36]
 	] as [number, number, number, number][]) {
-		const skirt = mesh(geo(new THREE.BoxGeometry(w, 0.26, d)), steel);
-		skirt.position.set(x, -0.13, z);
+		const skirt = mesh(geo(new THREE.BoxGeometry(w, 0.5, d)), steel);
+		skirt.position.set(x, -0.25, z);
 		shield.add(skirt);
 	}
 	for (const [x, z] of [
@@ -839,7 +839,7 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 		[-0.6, -0.68]
 	]) {
 		const tab = new THREE.Mesh(geo(new THREE.BoxGeometry(0.1, 0.05, 0.04)), steel);
-		tab.position.set(x, -0.27, z);
+		tab.position.set(x, -0.51, z);
 		shield.add(tab);
 	}
 	board.add(shield);
@@ -851,7 +851,7 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 		for (const [x, z] of HOLES) outline.holes.push(circlePath(0.17, x, -z));
 		// Window over the shield can (board-plane centre 0.55, -0.15).
 		outline.holes.push(
-			new THREE.Path(roundedRect(1.56, 1.56, 0.1, 0.55, 0.15).getPoints().reverse())
+			new THREE.Path(roundedRect(1.42, 1.42, 0.06, 0.55, 0.15).getPoints().reverse())
 		);
 		const lidTex = track(lidTexture());
 		lidTex.repeat.set(1 / 4.2, 1 / 3.2);
@@ -883,9 +883,9 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 	}
 	{
 		// A raised machined bezel around the window.
-		const bezel = roundedRect(1.76, 1.76, 0.16, 0.55, 0.15);
+		const bezel = roundedRect(1.62, 1.62, 0.12, 0.55, 0.15);
 		bezel.holes.push(
-			new THREE.Path(roundedRect(1.56, 1.56, 0.1, 0.55, 0.15).getPoints().reverse())
+			new THREE.Path(roundedRect(1.42, 1.42, 0.06, 0.55, 0.15).getPoints().reverse())
 		);
 		const frame = mesh(geo(slab(bezel, 0.04, 0.012)), aluminum);
 		frame.position.y = 0.08;
@@ -941,8 +941,12 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 	let height = 1;
 	let distance = 14;
 	const target = new THREE.Vector3(0, 2.2, 0);
+	// Same breakpoint as the stage's CSS: below it the model sits in a band under
+	// the nav, centered, instead of beside the copy.
+	const mobile = window.matchMedia('(max-width: 899px)');
 	const box = new THREE.Box3();
-	const sphere = new THREE.Sphere();
+	const centre = new THREE.Vector3();
+	const ndc = new THREE.Vector3();
 	const aim = new THREE.Vector3();
 	const tmp = new THREE.Vector3();
 
@@ -956,16 +960,16 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 				motion ? Math.sin(time * 0.0009 + phase) * amp : 0;
 
 			// Each part travels its axis, then the last stretch slows into its seat.
-			board.position.set(0, 0.505 + (1 - s[2]) * 2.6 * gap + drift(0, 0.03) * (1 - s[2]), 0);
+			board.position.set(0, 0.505 + (1 - s[2]) * 2.2 * gap + drift(0, 0.03) * (1 - s[2]), 0);
 			board.rotation.y = (1 - s[2]) * 0.12;
 
-			chip.position.set(0.55, 0.095 + (1 - s[0]) * 1.15 * gap + drift(1, 0.04) * (1 - s[0]), -0.15);
+			chip.position.set(0.55, 0.095 + (1 - s[0]) * 1.0 * gap + drift(1, 0.04) * (1 - s[0]), -0.15);
 			chip.rotation.y = (1 - s[0]) * -0.5;
 
-			shield.position.set(0.55, 0.3 + (1 - s[1]) * 2.6 * gap + drift(2, 0.05) * (1 - s[1]), -0.15);
+			shield.position.set(0.55, 0.54 + (1 - s[1]) * 1.9 * gap + drift(2, 0.05) * (1 - s[1]), -0.15);
 			shield.rotation.y = (1 - s[1]) * 0.35;
 
-			lid.position.set(0, 0.96 + (1 - s[3]) * 6.2 * gap + drift(3, 0.05) * (1 - s[3]), 0);
+			lid.position.set(0, 0.96 + (1 - s[3]) * 5.0 * gap + drift(3, 0.05) * (1 - s[3]), 0);
 			lid.rotation.y = (1 - s[3]) * -0.18;
 
 			// Stage 5 runs as a sequence over its scroll range: all four screws drop
@@ -979,7 +983,7 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 				const travel = ENGAGE * (1 - drive);
 				screw.position.set(
 					screw.userData.x,
-					SEAT + travel + (1 - drop) * (1.4 + i * 0.12),
+					SEAT + travel + (1 - drop) * (1.0 + i * 0.1),
 					screw.userData.z
 				);
 				screw.rotation.y = -(travel / PITCH) * Math.PI * 2;
@@ -988,30 +992,56 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 			seal.scale.set(Math.max(0.0001, sealP), 1, 1);
 			seal.visible = sealP > 0.01;
 
-			// Frame whatever is on the table: fit the camera to the stack's bounding
-			// sphere every frame, smoothed, so nothing clips while the unit closes up.
+			// Frame whatever is on the table. The camera aims partway up the stack (so
+			// parts visibly travel down the frame), then its distance is fitted to
+			// where the stack's corners actually land on screen, so the model fills
+			// the space beside the copy without ever clipping or crossing the callouts.
 			const done = s.reduce((sum, v) => sum + v, 0) / STAGE_COUNT;
 			box.setFromObject(root, false);
-			box.getBoundingSphere(sphere);
-			const narrow = width / height < 0.9;
-			// Follow the stack only halfway in height, so parts visibly travel down the
-			// frame instead of the camera chasing them.
-			aim.set(sphere.center.x, 0.6 + (sphere.center.y - 0.6) * 0.5, sphere.center.z);
-			// Aiming below the stack's centre means the frame must also cover that offset.
-			const reach = sphere.radius + Math.abs(sphere.center.y - aim.y);
-			const fit =
-				(reach * (narrow ? 1.14 : 1.24)) / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
-			const fitH = fit / Math.min(1, camera.aspect * 1.1);
-			distance += (fitH - distance) * 0.08;
+			box.getCenter(centre);
+			const narrow = mobile.matches;
+			aim.set(centre.x, 0.6 + (centre.y - 0.6) * (narrow ? 1 : 0.6), centre.z);
 			target.lerp(aim, 0.06);
 			const azimuth = THREE.MathUtils.degToRad(38 - done * 26 + drift(4, 0.8));
 			const elevation = THREE.MathUtils.degToRad(22 + done * 12);
-			camera.position.set(
-				target.x + distance * Math.cos(elevation) * Math.sin(azimuth),
-				target.y + distance * Math.sin(elevation),
-				target.z + distance * Math.cos(elevation) * Math.cos(azimuth)
-			);
-			camera.lookAt(target);
+			const place = () => {
+				camera.position.set(
+					target.x + distance * Math.cos(elevation) * Math.sin(azimuth),
+					target.y + distance * Math.sin(elevation),
+					target.z + distance * Math.cos(elevation) * Math.cos(azimuth)
+				);
+				camera.lookAt(target);
+				camera.updateMatrixWorld();
+			};
+			place();
+			// Usable frame in NDC: clear of the nav at the top, and on desktop clear of
+			// the callout column on the right.
+			const lim = narrow
+				? { l: -0.88, r: 0.88, t: 0.6, b: -0.86 }
+				: { l: -0.9, r: 0.42, t: 0.84, b: -0.88 };
+			ndc.copy(target).project(camera);
+			const cx = ndc.x;
+			const cy = ndc.y;
+			let need = 0;
+			for (let i = 0; i < 8; i++) {
+				ndc
+					.set(
+						i & 1 ? box.max.x : box.min.x,
+						i & 2 ? box.max.y : box.min.y,
+						i & 4 ? box.max.z : box.min.z
+					)
+					.project(camera);
+				const dx = ndc.x - cx;
+				const dy = ndc.y - cy;
+				need = Math.max(
+					need,
+					dx > 0 ? dx / Math.max(0.05, lim.r - cx) : -dx / Math.max(0.05, cx - lim.l),
+					dy > 0 ? dy / Math.max(0.05, lim.t - cy) : -dy / Math.max(0.05, cy - lim.b)
+				);
+			}
+			const want = distance * THREE.MathUtils.clamp(need, 0.6, 1.6);
+			distance += (want - distance) * 0.08;
+			place();
 			(shadow.material as THREE.MeshBasicMaterial).opacity = 0.25 + done * 0.35;
 
 			renderer.render(scene, camera);
@@ -1021,7 +1051,7 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 			height = Math.max(1, h);
 			renderer.setSize(width, height, false);
 			camera.aspect = width / height;
-			if (width / height >= 0.9) camera.setViewOffset(width, height, width * 0.1, 0, width, height);
+			if (!mobile.matches) camera.setViewOffset(width, height, width * 0.1, 0, width, height);
 			else camera.clearViewOffset();
 			camera.updateProjectionMatrix();
 		},

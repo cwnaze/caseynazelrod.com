@@ -87,6 +87,10 @@
 		vertical-align: top;
 		border-bottom: 1px solid var(--color-grid);
 	}
+	/* The last row closes on the table's ink frame, not a light divider. */
+	tbody tr:last-child > * {
+		border-bottom: none;
+	}
 	tbody th {
 		font-weight: 600;
 	}
@@ -114,6 +118,9 @@
 			grid-template-columns: 1fr;
 			padding: 0.75rem 0.9rem;
 			border-bottom: 1px solid var(--color-grid);
+		}
+		tbody tr:last-child {
+			border-bottom: none;
 		}
 		tbody th,
 		td {
