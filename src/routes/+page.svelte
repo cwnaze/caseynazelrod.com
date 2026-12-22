@@ -50,7 +50,7 @@
 	@media (max-width: 899px) {
 		.column {
 			width: auto;
-			padding: calc(42svh + 1rem) 1.25rem 0;
+			padding: 3.5rem 1.25rem 0; /* clear the fixed nav */
 		}
 	}
 </style>

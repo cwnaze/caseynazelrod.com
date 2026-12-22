@@ -122,6 +122,14 @@
 		tbody tr:last-child {
 			border-bottom: none;
 		}
+		/* Stacked rows tint as one block, not cell by cell. */
+		tbody tr.current {
+			background: color-mix(in srgb, var(--color-signal) 9%, var(--color-paper));
+		}
+		tr.current th,
+		tr.current td {
+			background: none;
+		}
 		tbody th,
 		td {
 			padding: 0;

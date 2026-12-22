@@ -62,6 +62,8 @@
 	}
 	figure {
 		position: relative;
+		/* The Detail tag slides in from beyond the frame; keep it from widening the page. */
+		overflow: clip;
 		margin: 0 0 1.25rem;
 		border: 1px solid var(--color-ink);
 		background: var(--color-paper);

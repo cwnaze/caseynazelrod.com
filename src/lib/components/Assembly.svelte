@@ -31,6 +31,24 @@
 	const labelX = $derived(size.w - 236);
 
 	onMount(() => {
+		// Phones get no model: there isn't the room beside the copy for it. The scene
+		// is only built at desktop widths (and torn down if the window narrows), so a
+		// phone never downloads or runs three.js.
+		const desktop = window.matchMedia('(min-width: 900px)');
+		let stop = () => {};
+		const sync = () => {
+			stop();
+			stop = desktop.matches ? build() : () => {};
+		};
+		sync();
+		desktop.addEventListener('change', sync);
+		return () => {
+			desktop.removeEventListener('change', sync);
+			stop();
+		};
+	});
+
+	function build(): () => void {
 		let disposed = false;
 		let frame = 0;
 		let cleanup = () => {};
@@ -38,7 +56,7 @@
 		const probe = document.createElement('canvas');
 		if (!probe.getContext('webgl2') && !probe.getContext('webgl')) {
 			webgl = false;
-			return;
+			return () => {};
 		}
 
 		// The part markings are painted with the page's own drafting faces, so load
@@ -95,7 +113,7 @@
 			disposed = true;
 			cleanup();
 		};
-	});
+	}
 </script>
 
 <div class="stage" bind:this={host} aria-hidden="true">
@@ -267,15 +285,6 @@
 
 	@media (max-width: 899px) {
 		.stage {
-			inset: 0 0 auto 0;
-			width: 100vw;
-			height: 42svh;
-			z-index: 2;
-			background: var(--color-paper);
-			border-bottom: 1px solid var(--color-ink);
-		}
-		.callout,
-		.leaders {
 			display: none;
 		}
 	}
