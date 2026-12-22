@@ -18,7 +18,7 @@ A single-page personal site for Casey Nazelrod that makes the case for them as a
 
 ## Positioning
 
-A security engineer who builds. The security role and the competition record lead; the shipped software is the evidence that they can also build the systems they secure. Few early-career security candidates can show both a professional security role and real, public, working tools they designed and wrote.
+A security engineer who builds. The security role and the competition record lead; the shipped software (Secretary, engram) shows they also build real, working software. It is not security tooling and must never be described as tools they use for security work. Few early-career security candidates can show both a professional security role and real, public, working tools they designed and wrote.
 
 ## Operating Context
 

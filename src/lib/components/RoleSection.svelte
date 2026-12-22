@@ -60,17 +60,18 @@
 	caption {
 		text-align: left;
 		padding: 0 0 0.6rem;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 	}
 	thead th {
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 500;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.8rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 		text-align: left;
@@ -101,5 +102,24 @@
 	}
 	tr.current .when {
 		color: var(--color-signal-ink);
+	}
+	@media (max-width: 599px) {
+		thead {
+			display: none;
+		}
+		tbody tr {
+			display: grid;
+			grid-template-columns: 1fr;
+			padding: 0.75rem 0.9rem;
+			border-bottom: 1px solid var(--color-grid);
+		}
+		tbody th,
+		td {
+			padding: 0;
+			border: 0;
+		}
+		.when {
+			margin-top: 0.25rem;
+		}
 	}
 </style>

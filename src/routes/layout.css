@@ -11,7 +11,8 @@
 	/* Drafting film and graphite: the sheet the assembly is drawn on. */
 	--color-paper: #e8ebe9;
 	--color-paper-deep: #dde1df; /* table stripes, pressed states */
-	--color-grid: #d3d8d6; /* the faint sheet grid */
+	--color-grid: #d3d8d6; /* major sheet lines, every 5 cells */
+	--color-grid-minor: #dfe3e1; /* minor sheet lines */
 	--color-ink: #14171a; /* linework, headings, body */
 	--color-ink-2: #3a4148; /* secondary text, 8.9:1 on paper */
 	--color-ink-3: #565e66; /* meta, dates, part numbers, 5.6:1 on paper */
@@ -28,6 +29,7 @@
 }
 
 html {
+	overflow-x: clip;
 	background: var(--color-paper);
 	color: var(--color-ink);
 	scrollbar-color: var(--color-ink-3) var(--color-paper-deep);
@@ -51,9 +53,30 @@ body {
 	background-color: var(--color-paper);
 	background-image:
 		linear-gradient(var(--color-grid) 1px, transparent 1px),
-		linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-	background-size: 32px 32px;
+		linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+		linear-gradient(var(--color-grid-minor) 1px, transparent 1px),
+		linear-gradient(90deg, var(--color-grid-minor) 1px, transparent 1px);
+	background-size:
+		160px 160px,
+		160px 160px,
+		32px 32px,
+		32px 32px;
 	background-attachment: fixed;
+}
+
+/* The sheet border: a fine frame inset from the viewport, like a drawing's margin. */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0.625rem;
+	border: 1px solid var(--color-ink-3);
+	pointer-events: none;
+	z-index: 15;
+}
+@media (max-width: 899px) {
+	body::after {
+		display: none;
+	}
 }
 
 ::selection {

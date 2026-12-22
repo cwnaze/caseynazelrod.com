@@ -68,10 +68,10 @@
 		background: var(--color-paper);
 	}
 	thead th {
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-		font-weight: 500;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.8rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 		text-align: left;
@@ -138,5 +138,25 @@
 		overflow: hidden;
 		clip: rect(0 0 0 0);
 		white-space: nowrap;
+	}
+	@media (max-width: 599px) {
+		thead {
+			display: none;
+		}
+		tbody tr {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 0.35rem 1rem;
+			padding: 0.85rem 0.9rem;
+			border-bottom: 1px solid var(--color-grid);
+		}
+		tbody th,
+		td {
+			padding: 0;
+			border: 0;
+		}
+		tbody th {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

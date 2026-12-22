@@ -24,11 +24,15 @@
 		<dl class="fields tabular">
 			<div>
 				<dt>Drawing</dt>
-				<dd>Hardened module, exploded</dd>
+				<dd>Exploded view</dd>
 			</div>
 			<div>
 				<dt>Sheet</dt>
 				<dd>1 of {stages.length + 1}</dd>
+			</div>
+			<div>
+				<dt>Rev</dt>
+				<dd>D</dd>
 			</div>
 			<div>
 				<dt>Elsewhere</dt>
@@ -103,9 +107,10 @@
 	}
 	.actions a {
 		padding: 0.85rem 1.25rem;
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.95rem;
 		text-transform: uppercase;
 		text-decoration: none;
 		border: 1px solid var(--color-ink);
@@ -132,7 +137,7 @@
 	}
 	.fields {
 		display: grid;
-		grid-template-columns: 1.4fr 0.7fr 1fr;
+		grid-template-columns: auto auto auto 1fr;
 		margin: 0;
 		border-top: 1px solid var(--color-ink);
 		font-family: var(--font-mono);
@@ -147,10 +152,15 @@
 		border-left: 1px solid var(--color-ink);
 	}
 	dt {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.8rem;
 		color: var(--color-ink-3);
 	}
 	dd {
 		margin: 0.15rem 0 0;
+		white-space: nowrap;
 		color: var(--color-ink);
 	}
 	dd a {
@@ -164,9 +174,10 @@
 		bottom: 1.25rem;
 		left: 0;
 		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 	}
@@ -189,12 +200,11 @@
 		.fields {
 			grid-template-columns: 1fr 1fr;
 		}
-		.fields div:first-child {
-			grid-column: span 2;
-			border-bottom: 1px solid var(--color-ink);
-		}
-		.fields div:nth-child(2) {
+		.fields div:nth-child(odd) {
 			border-left: 0;
+		}
+		.fields div:nth-child(-n + 2) {
+			border-bottom: 1px solid var(--color-ink);
 		}
 		.cue {
 			display: none;

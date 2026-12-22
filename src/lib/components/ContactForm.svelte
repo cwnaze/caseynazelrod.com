@@ -117,9 +117,10 @@
 	label {
 		padding: 0.85rem 0.9rem;
 		border-right: 1px solid var(--color-ink);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 	}
@@ -152,9 +153,10 @@
 		padding: 0.9rem;
 	}
 	button {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.95rem;
 		text-transform: uppercase;
 		padding: 0.8rem 1.2rem;
 		background: var(--color-ink);
@@ -180,7 +182,6 @@
 		margin: 0;
 		padding: 1rem 0.9rem;
 		border: 1px solid var(--color-ink);
-		border-left-width: 1px;
 		font-weight: 500;
 	}
 </style>

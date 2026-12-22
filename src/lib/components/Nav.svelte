@@ -58,7 +58,7 @@
 		gap: 1.5rem;
 		height: 3.5rem;
 		padding: 0 1.5rem;
-		background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+		background: var(--color-paper);
 		border-bottom: 1px solid var(--color-ink);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
@@ -102,6 +102,10 @@
 		list-style: none;
 	}
 	nav a {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		color: var(--color-ink-2);
 		padding: 0.25rem 0;
 		border-bottom: 1px solid transparent;
@@ -118,6 +122,10 @@
 		border-bottom-color: var(--color-signal);
 	}
 	.linkedin {
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		padding: 0.55rem 0.9rem;
 		background: var(--color-ink);
 		color: var(--color-paper);
@@ -129,6 +137,10 @@
 	.menu {
 		display: none;
 		font: inherit;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.85rem;
 		text-transform: inherit;
 		letter-spacing: inherit;
 		background: none;

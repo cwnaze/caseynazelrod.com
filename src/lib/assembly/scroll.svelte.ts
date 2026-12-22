@@ -70,7 +70,9 @@ export async function startScrollAssembly(): Promise<() => void> {
 			? ScrollTrigger.create({
 					trigger: el,
 					start: 'top 88%',
-					end: 'top 30%',
+					// The last stage is a sequence (four screws, then the seal): give it the
+					// section's whole scroll range.
+					end: i === sections.length - 1 ? 'bottom bottom' : 'top 30%',
 					scrub: true,
 					onUpdate: (self) => {
 						assembly.stage[i] = self.progress;

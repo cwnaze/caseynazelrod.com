@@ -9,6 +9,7 @@
 	let webgl = $state(true);
 	let size = $state({ w: 0, h: 0 });
 	let anchors = $state<AnchorReading[]>([]);
+	let axis = $state<[number, number, number, number]>([0, 0, 0, 0]);
 
 	// Labels sit in a column at the stage's right edge, each at its anchor's height,
 	// pushed apart so two callouts never overlap.
@@ -40,7 +41,13 @@
 			return;
 		}
 
-		import('$lib/assembly/scene').then(({ createAssemblyScene }) => {
+		// The part markings are painted with the page's own drafting faces, so load
+		// them before the textures are drawn.
+		const fonts = Promise.all([
+			document.fonts.load('700 110px "Barlow Condensed"'),
+			document.fonts.load('600 40px "JetBrains Mono Variable"')
+		]).catch(() => {});
+		Promise.all([import('$lib/assembly/scene'), fonts]).then(([{ createAssemblyScene }]) => {
 			if (disposed) return;
 			const scene = createAssemblyScene(canvas);
 			const fit = () => {
@@ -55,13 +62,22 @@
 			// The hero's one authored entrance: the parts drift apart into their exploded
 			// stations over the first second and a half.
 			const start = performance.now();
+			let last = start;
+			// What the scene shows: each stage chases its scroll target with a critically
+			// damped follow, so a jumpy wheel or trackpad still produces one smooth glide.
+			const shown = assembly.stage.map((v) => v);
 			const loop = (now: number) => {
 				const motion = !assembly.reducedMotion;
-				const intro = motion ? Math.min(1, (now - start) / 1500) : 1;
-				const spread = 1 - Math.pow(2, -10 * intro);
-				const stageValues = assembly.stage.map((v) => 1 - (1 - v) * (0.55 + 0.45 * spread));
+				const dt = Math.min(0.1, (now - last) / 1000);
+				last = now;
+				const k = motion ? 1 - Math.exp(-dt * 5.5) : 1;
+				assembly.stage.forEach((v, i) => (shown[i] += (v - shown[i]) * k));
+				const intro = motion ? Math.min(1, (now - start) / 1600) : 1;
+				const spread = 1 - Math.pow(1 - intro, 3);
+				const stageValues = shown.map((v) => 1 - (1 - v) * (0.55 + 0.45 * spread));
 				scene.render(stageValues, now, motion);
 				anchors = scene.anchors();
+				axis = scene.axis();
 				frame = requestAnimationFrame(loop);
 			};
 			frame = requestAnimationFrame(loop);
@@ -82,6 +98,9 @@
 
 <div class="stage" bind:this={host} aria-hidden="true">
 	{#if webgl}
+		<svg class="axis" width={size.w} height={size.h} style="opacity: {1 - assembly.stage[4]}">
+			<line x1={axis[0]} y1={axis[1]} x2={axis[2]} y2={axis[3]} />
+		</svg>
 		<canvas bind:this={canvas}></canvas>
 		<svg class="leaders" width={size.w} height={size.h}>
 			{#each labels as a (a.stage)}
@@ -131,11 +150,18 @@
 		z-index: 0;
 	}
 	canvas,
+	.axis,
 	.leaders {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
+	}
+	.axis line {
+		stroke: var(--color-ink-3);
+		stroke-width: 1;
+		stroke-dasharray: 10 4 2 4;
+		vector-effect: non-scaling-stroke;
 	}
 	polyline {
 		fill: none;
@@ -207,6 +233,7 @@
 			inset: 0 0 auto 0;
 			width: 100vw;
 			height: 42svh;
+			z-index: 2;
 			background: var(--color-paper);
 			border-bottom: 1px solid var(--color-ink);
 		}

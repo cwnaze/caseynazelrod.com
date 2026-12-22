@@ -5,7 +5,7 @@
 </script>
 
 <Section id="projects" title="What I build">
-	<p class="intro">Tools I designed and wrote, with the source open for review.</p>
+	<p class="intro">Software I designed, wrote, and shipped. The source is public.</p>
 	{#each projects as p, i (p.slug)}
 		<article class="detail">
 			{#if p.images[0]}
@@ -131,9 +131,10 @@
 		list-style: none;
 	}
 	.links a {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
+		font-family: var(--font-display);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		font-size: 0.95rem;
 		text-transform: uppercase;
 		color: var(--color-ink);
 		text-decoration: underline;

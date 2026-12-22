@@ -12,7 +12,7 @@ export const hero: HeroContent = {
 	name: 'Casey Nazelrod',
 	title: 'Security Engineer',
 	org: 'Nori Robotics',
-	lead: 'I secure systems for a living and build the tools I use to do it: a Computer Science student at the University of Florida with an international competition record in offensive and defensive security.',
+	lead: 'A Computer Science student at the University of Florida with an international competition record in offensive and defensive security. Outside of work, I build and ship my own software.',
 	resumeUrl: '/resume.pdf',
 	githubUrl: 'https://github.com/cwnaze',
 	linkedinUrl: 'https://linkedin.com/in/casey-nazelrod'
