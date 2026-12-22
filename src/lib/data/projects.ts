@@ -41,7 +41,7 @@ export const projects: Project[] = [
 			site: 'https://civsail.com',
 			repo: 'https://github.com/CIVSail/civsail-website'
 		},
-		year: '2025 – Present'
+		year: '2025 – 2026'
 	},
 	{
 		slug: 'secretary',
