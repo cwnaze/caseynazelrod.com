@@ -1,0 +1,218 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { stages } from '$lib/data/assembly';
+	import { assembly } from '$lib/assembly/scroll.svelte';
+	import type { AnchorReading } from '$lib/assembly/scene';
+
+	let host = $state<HTMLDivElement>()!;
+	let canvas = $state<HTMLCanvasElement>()!;
+	let webgl = $state(true);
+	let size = $state({ w: 0, h: 0 });
+	let anchors = $state<AnchorReading[]>([]);
+
+	// Labels sit in a column at the stage's right edge, each at its anchor's height,
+	// pushed apart so two callouts never overlap.
+	const labels = $derived.by(() => {
+		const gap = 46;
+		// Only parts still waiting to be fitted (and the one seating now) carry callouts.
+		const shown = anchors.filter(
+			(a) => a.visible && (assembly.stage[a.stage] < 0.98 || assembly.active === a.stage)
+		);
+		const sorted = shown.sort((a, b) => a.y - b.y);
+		let last = -Infinity;
+		const placed = sorted.map((a) => {
+			const y = Math.max(a.y, last + gap, 80);
+			last = y;
+			return { ...a, ly: Math.min(y, size.h - 40) };
+		});
+		return placed.sort((a, b) => a.stage - b.stage);
+	});
+	const labelX = $derived(size.w - 236);
+
+	onMount(() => {
+		let disposed = false;
+		let frame = 0;
+		let cleanup = () => {};
+
+		const probe = document.createElement('canvas');
+		if (!probe.getContext('webgl2') && !probe.getContext('webgl')) {
+			webgl = false;
+			return;
+		}
+
+		import('$lib/assembly/scene').then(({ createAssemblyScene }) => {
+			if (disposed) return;
+			const scene = createAssemblyScene(canvas);
+			const fit = () => {
+				const r = host.getBoundingClientRect();
+				size = { w: r.width, h: r.height };
+				scene.resize(r.width, r.height);
+			};
+			fit();
+			const ro = new ResizeObserver(fit);
+			ro.observe(host);
+
+			// The hero's one authored entrance: the parts drift apart into their exploded
+			// stations over the first second and a half.
+			const start = performance.now();
+			const loop = (now: number) => {
+				const motion = !assembly.reducedMotion;
+				const intro = motion ? Math.min(1, (now - start) / 1500) : 1;
+				const spread = 1 - Math.pow(2, -10 * intro);
+				const stageValues = assembly.stage.map((v) => 1 - (1 - v) * (0.55 + 0.45 * spread));
+				scene.render(stageValues, now, motion);
+				anchors = scene.anchors();
+				frame = requestAnimationFrame(loop);
+			};
+			frame = requestAnimationFrame(loop);
+
+			cleanup = () => {
+				cancelAnimationFrame(frame);
+				ro.disconnect();
+				scene.dispose();
+			};
+		});
+
+		return () => {
+			disposed = true;
+			cleanup();
+		};
+	});
+</script>
+
+<div class="stage" bind:this={host} aria-hidden="true">
+	{#if webgl}
+		<canvas bind:this={canvas}></canvas>
+		<svg class="leaders" width={size.w} height={size.h}>
+			{#each labels as a (a.stage)}
+				<polyline
+					points="{a.x},{a.y} {labelX - 36},{a.ly} {labelX - 8},{a.ly}"
+					class:live={assembly.active === a.stage}
+					class:seated={assembly.stage[a.stage] >= 0.98}
+				/>
+				<circle cx={a.x} cy={a.y} r="2.5" class:live={assembly.active === a.stage} />
+			{/each}
+		</svg>
+		{#each labels as a (a.stage)}
+			<div
+				class="callout"
+				class:live={assembly.active === a.stage}
+				class:seated={assembly.stage[a.stage] >= 0.98}
+				style="transform: translate({labelX}px, {a.ly - 15}px)"
+			>
+				<span class="balloon">{a.stage + 1}</span>
+				<span class="name">{stages[a.stage].part}</span>
+			</div>
+		{/each}
+	{:else}
+		<!-- No WebGL: the same module as a static exploded line drawing. -->
+		<svg class="fallback" viewBox="0 0 400 520" role="presentation">
+			<g fill="none" stroke="currentColor" stroke-width="1.5">
+				<path d="M60 70 L200 30 L340 70 L200 110 Z" />
+				<path d="M150 170 L200 156 L250 170 L200 184 Z" fill="var(--color-signal)" />
+				<path d="M140 220 L200 202 L260 220 L200 238 Z M140 220 v14 M260 220 v14" />
+				<path d="M70 300 L200 262 L330 300 L200 338 Z" />
+				<path d="M60 420 L200 380 L340 420 L200 460 Z M60 420 v24 L200 484 L340 444 V420" />
+			</g>
+			<g stroke="currentColor" stroke-dasharray="4 5" opacity="0.5">
+				<line x1="200" y1="20" x2="200" y2="500" />
+			</g>
+		</svg>
+	{/if}
+</div>
+
+<style>
+	.stage {
+		position: fixed;
+		inset: 0 0 0 auto;
+		width: 58vw;
+		height: 100svh;
+		pointer-events: none;
+		z-index: 0;
+	}
+	canvas,
+	.leaders {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	polyline {
+		fill: none;
+		stroke: var(--color-ink-3);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+		transition: stroke 300ms var(--ease-settle);
+	}
+	polyline.live {
+		stroke: var(--color-signal-ink);
+	}
+	circle {
+		fill: var(--color-ink);
+	}
+	circle.live {
+		fill: var(--color-signal);
+	}
+	.callout {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-ink-2);
+		white-space: nowrap;
+		will-change: transform;
+	}
+	.balloon {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border: 1px solid var(--color-ink);
+		border-radius: 50%;
+		background: var(--color-paper);
+		font-size: 0.8rem;
+		color: var(--color-ink);
+		transition:
+			background 300ms var(--ease-settle),
+			color 300ms var(--ease-settle);
+	}
+	.callout.live .balloon {
+		background: var(--color-signal);
+		border-color: var(--color-signal);
+		color: #fff;
+	}
+	.callout.live .name {
+		color: var(--color-signal-ink);
+	}
+	.name {
+		padding: 0.2rem 0.4rem;
+		background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+	}
+	.fallback {
+		position: absolute;
+		inset: 10% 15%;
+		width: 70%;
+		height: 80%;
+		color: var(--color-ink);
+	}
+
+	@media (max-width: 899px) {
+		.stage {
+			inset: 0 0 auto 0;
+			width: 100vw;
+			height: 42svh;
+			background: var(--color-paper);
+			border-bottom: 1px solid var(--color-ink);
+		}
+		.callout,
+		.leaders {
+			display: none;
+		}
+	}
+</style>

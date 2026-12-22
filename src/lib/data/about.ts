@@ -8,6 +8,7 @@ export interface ExperienceEntry {
 export interface AboutContent {
 	narrative: string[]; // one string per paragraph
 	currentlyBuilding: string; // e.g. "Secretary and engram"
+	education: string; // degree line shown with credentials
 	experience: ExperienceEntry[];
 }
 
@@ -17,6 +18,7 @@ export const about: AboutContent = {
 		"My work has combined software development internships — building and maintaining production platforms with SvelteKit, Next.js, and Supabase — with competitive cybersecurity, including a 3rd-place finish out of 77 international teams at the RTARF Cyber Warrior Competition in Bangkok and multiple national top-10 finishes in the Air Force Association's CyberPatriot program. I'm drawn to the intersection of the two: applying secure development practices to the software I build, and engineering instincts to the systems I try to break."
 	],
 	currentlyBuilding: 'Secretary and engram',
+	education: 'B.S. Computer Science, University of Florida, specializing in cybersecurity',
 	experience: [
 		{
 			role: 'Security Engineer',
@@ -26,7 +28,8 @@ export const about: AboutContent = {
 		{
 			role: 'Software Engineering Intern',
 			org: 'InvitaHealth',
-			startDate: '2026-06-01'
+			startDate: '2026-06-01',
+			endDate: '2026-08-31'
 		},
 		{
 			role: 'Software Developer',

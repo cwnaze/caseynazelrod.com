@@ -23,27 +23,6 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
-		slug: 'civsail',
-		title: 'CivSail',
-		summary:
-			'A hub for merchant mariners — ships, ports, tools, and career resources in one place.',
-		description:
-			'CivSail brings together the information merchant mariners otherwise have to dig for out of Facebook groups and ' +
-			'ten-year-old PDFs: ship class guides, interactive port pages, MSC pay calculators and tools, and a professional network.',
-		techStack: ['Next.js', 'TypeScript', 'Supabase'],
-		images: [
-			{
-				src: 'projects/civsail/1.png',
-				alt: 'CivSail landing page showing the "One hub for your life as a mariner" hero section'
-			}
-		],
-		links: {
-			site: 'https://civsail.com',
-			repo: 'https://github.com/CIVSail/civsail-website'
-		},
-		year: '2025 – 2026'
-	},
-	{
 		slug: 'secretary',
 		title: 'Secretary',
 		summary:
@@ -83,5 +62,26 @@ export const projects: Project[] = [
 			repo: 'https://github.com/cwnaze/engram'
 		},
 		year: '2026 – Present'
+	},
+	{
+		slug: 'civsail',
+		title: 'CivSail',
+		summary:
+			'A hub for merchant mariners — ships, ports, tools, and career resources in one place.',
+		description:
+			'CivSail brings together the information merchant mariners otherwise have to dig for out of Facebook groups and ' +
+			'ten-year-old PDFs: ship class guides, interactive port pages, MSC pay calculators and tools, and a professional network.',
+		techStack: ['Next.js', 'TypeScript', 'Supabase'],
+		images: [
+			{
+				src: 'projects/civsail/1.png',
+				alt: 'CivSail landing page showing the "One hub for your life as a mariner" hero section'
+			}
+		],
+		links: {
+			site: 'https://civsail.com',
+			repo: 'https://github.com/CIVSail/civsail-website'
+		},
+		year: '2025 – 2026'
 	}
 ];
