@@ -160,7 +160,7 @@
 		font-family: var(--font-display);
 		font-weight: 600;
 		letter-spacing: 0.06em;
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		color: var(--color-ink-3);
 	}
 	dd {

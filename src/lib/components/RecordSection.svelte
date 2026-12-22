@@ -50,7 +50,7 @@
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 600;
-		font-size: 1.45rem;
+		font-size: 1.5rem;
 		line-height: 1.15;
 		text-transform: uppercase;
 		text-wrap: balance;

@@ -49,7 +49,7 @@
 		border: 1px solid var(--color-ink);
 		border-radius: 50%;
 		font-family: var(--font-mono);
-		font-size: 1rem;
+		font-size: 0.95rem;
 		font-weight: 500;
 		transition:
 			background 300ms var(--ease-settle),

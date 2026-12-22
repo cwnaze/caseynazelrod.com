@@ -27,7 +27,7 @@
 		font-weight: 600;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		font-size: 0.8rem;
+		font-size: 0.85rem;
 	}
 	.skip:focus {
 		top: 0.75rem;

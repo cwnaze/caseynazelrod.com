@@ -82,7 +82,7 @@ body::after {
 
 ::selection {
 	background: var(--color-signal);
-	color: #fff;
+	color: var(--color-ink);
 }
 
 :focus-visible {

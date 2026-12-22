@@ -73,7 +73,7 @@
 		font-family: var(--font-display);
 		font-weight: 600;
 		letter-spacing: 0.06em;
-		font-size: 0.8rem;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
 		text-align: left;
@@ -95,7 +95,7 @@
 	}
 	.when {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		white-space: nowrap;
 	}
 	tr.current th,

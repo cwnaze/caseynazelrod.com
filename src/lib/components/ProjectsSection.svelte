@@ -85,7 +85,7 @@
 		font-family: var(--font-display);
 		font-weight: 500;
 		letter-spacing: 0.06em;
-		font-size: 0.8rem;
+		font-size: 0.85rem;
 		text-transform: uppercase;
 	}
 	.head {
@@ -104,7 +104,7 @@
 	}
 	.year {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		color: var(--color-ink-3);
 		white-space: nowrap;
 	}

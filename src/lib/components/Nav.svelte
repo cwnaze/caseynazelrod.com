@@ -82,7 +82,7 @@
 		height: 2rem;
 		border: 1px solid var(--color-ink);
 		font-family: var(--font-display);
-		font-size: 1rem;
+		font-size: 0.95rem;
 		font-weight: 700;
 		letter-spacing: 0;
 	}

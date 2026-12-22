@@ -205,7 +205,7 @@
 		border: 1px solid var(--color-ink);
 		border-radius: 50%;
 		background: var(--color-paper);
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		color: var(--color-ink);
 		transition:
 			background 300ms var(--ease-settle),
