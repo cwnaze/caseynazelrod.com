@@ -66,16 +66,18 @@
 			// What the scene shows: each stage chases its scroll target with a critically
 			// damped follow, so a jumpy wheel or trackpad still produces one smooth glide.
 			const shown = assembly.stage.map((v) => v);
+			let page = assembly.page;
 			const loop = (now: number) => {
 				const motion = !assembly.reducedMotion;
 				const dt = Math.min(0.1, (now - last) / 1000);
 				last = now;
 				const k = motion ? 1 - Math.exp(-dt * 5.5) : 1;
 				assembly.stage.forEach((v, i) => (shown[i] += (v - shown[i]) * k));
+				page += (assembly.page - page) * k;
 				const intro = motion ? Math.min(1, (now - start) / 1600) : 1;
 				const spread = 1 - Math.pow(1 - intro, 3);
 				const stageValues = shown.map((v) => 1 - (1 - v) * (0.55 + 0.45 * spread));
-				scene.render(stageValues, now, motion);
+				scene.render(stageValues, now, motion, page);
 				anchors = scene.anchors();
 				axis = scene.axis();
 				frame = requestAnimationFrame(loop);

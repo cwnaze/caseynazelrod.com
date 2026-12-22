@@ -8,7 +8,8 @@ import { startReveals } from './reveals';
 export const assembly = $state({
 	stage: stages.map(() => 0),
 	active: -1, // index of the stage currently seating, -1 in the hero
-	reducedMotion: false
+	reducedMotion: false,
+	page: 0 // 0..1, overall scroll progress through the page
 });
 
 /**
@@ -85,10 +86,17 @@ export async function startScrollAssembly(): Promise<() => void> {
 			: null
 	);
 
+	const pageTrigger = ScrollTrigger.create({
+		trigger: document.documentElement,
+		start: 'top top',
+		end: 'bottom bottom',
+		onUpdate: (self) => (assembly.page = self.progress)
+	});
 	const stopReveals = startReveals(gsap, ScrollTrigger);
 
 	return () => {
 		stopReveals();
+		pageTrigger.kill();
 		triggers.forEach((t) => t?.kill());
 		document.removeEventListener('click', onClick);
 		gsap.ticker.remove(tick);

@@ -25,7 +25,11 @@ export interface AnchorReading {
 
 export interface AssemblyScene {
 	/** stages[i] in 0..1 — how far part i has seated. */
-	render(stages: readonly number[], time: number, motion: boolean): void;
+	/**
+	 * stages[i] in 0..1 — how far part i has seated; page in 0..1 — how far down the
+	 * whole page the visitor is, which slowly closes the exploded gaps everywhere.
+	 */
+	render(stages: readonly number[], time: number, motion: boolean, page?: number): void;
 	resize(width: number, height: number): void;
 	anchors(): AnchorReading[];
 	/** The assembly axis the parts travel along, as two screen points. */
@@ -939,25 +943,29 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 	const target = new THREE.Vector3(0, 2.2, 0);
 	const box = new THREE.Box3();
 	const sphere = new THREE.Sphere();
+	const aim = new THREE.Vector3();
 	const tmp = new THREE.Vector3();
 
 	return {
-		render(stages, time, motion) {
-			const s = stages.map(ease);
+		render(stages, time, motion, page = 0) {
+			const s = stages.map((v) => 0.55 * clamp01(v) + 0.45 * ease(v));
+			// Every exploded gap also closes a little with overall page progress, so the
+			// stack is always visibly descending, even partway through a long section.
+			const gap = 1 - 0.3 * clamp01(page);
 			const drift = (phase: number, amp: number) =>
 				motion ? Math.sin(time * 0.0009 + phase) * amp : 0;
 
 			// Each part travels its axis, then the last stretch slows into its seat.
-			board.position.set(0, 0.505 + (1 - s[2]) * 1.7 + drift(0, 0.03) * (1 - s[2]), 0);
+			board.position.set(0, 0.505 + (1 - s[2]) * 2.6 * gap + drift(0, 0.03) * (1 - s[2]), 0);
 			board.rotation.y = (1 - s[2]) * 0.12;
 
-			chip.position.set(0.55, 0.095 + (1 - s[0]) * 1.15 + drift(1, 0.04) * (1 - s[0]), -0.15);
+			chip.position.set(0.55, 0.095 + (1 - s[0]) * 1.15 * gap + drift(1, 0.04) * (1 - s[0]), -0.15);
 			chip.rotation.y = (1 - s[0]) * -0.5;
 
-			shield.position.set(0.55, 0.3 + (1 - s[1]) * 2.6 + drift(2, 0.05) * (1 - s[1]), -0.15);
+			shield.position.set(0.55, 0.3 + (1 - s[1]) * 2.6 * gap + drift(2, 0.05) * (1 - s[1]), -0.15);
 			shield.rotation.y = (1 - s[1]) * 0.35;
 
-			lid.position.set(0, 0.96 + (1 - s[3]) * 6.2 + drift(3, 0.05) * (1 - s[3]), 0);
+			lid.position.set(0, 0.96 + (1 - s[3]) * 6.2 * gap + drift(3, 0.05) * (1 - s[3]), 0);
 			lid.rotation.y = (1 - s[3]) * -0.18;
 
 			// Stage 5 runs as a sequence over its scroll range: all four screws drop
@@ -986,12 +994,16 @@ export function createAssemblyScene(canvasEl: HTMLCanvasElement): AssemblyScene 
 			box.setFromObject(root, false);
 			box.getBoundingSphere(sphere);
 			const narrow = width / height < 0.9;
+			// Follow the stack only halfway in height, so parts visibly travel down the
+			// frame instead of the camera chasing them.
+			aim.set(sphere.center.x, 0.6 + (sphere.center.y - 0.6) * 0.5, sphere.center.z);
+			// Aiming below the stack's centre means the frame must also cover that offset.
+			const reach = sphere.radius + Math.abs(sphere.center.y - aim.y);
 			const fit =
-				(sphere.radius * (narrow ? 1.18 : 1.32)) /
-				Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
+				(reach * (narrow ? 1.14 : 1.24)) / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2));
 			const fitH = fit / Math.min(1, camera.aspect * 1.1);
 			distance += (fitH - distance) * 0.08;
-			target.lerp(sphere.center, 0.08);
+			target.lerp(aim, 0.06);
 			const azimuth = THREE.MathUtils.degToRad(38 - done * 26 + drift(4, 0.8));
 			const elevation = THREE.MathUtils.degToRad(22 + done * 12);
 			camera.position.set(
