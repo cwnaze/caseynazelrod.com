@@ -13,6 +13,20 @@ export const assembly = $state({
 });
 
 /**
+ * Play the whole assembly: glide from here to the bottom of the page at a
+ * steady, readable pace, so every part seats and every reveal plays. Any wheel,
+ * touch or key input takes control back. Set once smooth scrolling starts.
+ */
+export const tour = { play: (): void => scrollToEnd(false) };
+
+function scrollToEnd(smooth: boolean) {
+	window.scrollTo({
+		top: document.documentElement.scrollHeight,
+		behavior: smooth ? 'smooth' : 'auto'
+	});
+}
+
+/**
  * Start smooth scrolling and bind each section's scroll range to its stage.
  * Returns a cleanup function.
  *
@@ -67,6 +81,45 @@ export async function startScrollAssembly(): Promise<() => void> {
 	};
 	document.addEventListener('click', onClick);
 
+	// The tour runs in two legs: a steady glide (~380px a second, eased in) to the
+	// start of the last section, then a slower linear leg through it so each of the
+	// four screws can be watched driving in before the seal goes on.
+	let touring = false;
+	const stopTour = () => {
+		if (!touring) return;
+		touring = false;
+		lenis.stop();
+		lenis.start(); // cancels the running scrollTo without a jump
+	};
+	const interrupts = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+	interrupts.forEach((t) => window.addEventListener(t, stopTour, { passive: true }));
+	tour.play = () => {
+		const end = document.documentElement.scrollHeight - window.innerHeight;
+		const last = sections[sections.length - 1];
+		const finale = last
+			? Math.min(end, last.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.88)
+			: end;
+		const finish = () => {
+			if (!touring) return;
+			lenis.scrollTo(end, {
+				duration: Math.max(7, (end - window.scrollY) / 140),
+				easing: (t: number) => t,
+				force: true,
+				onComplete: () => (touring = false)
+			});
+		};
+		touring = true;
+		const lead = finale - window.scrollY;
+		if (lead <= 0) return finish();
+		lenis.scrollTo(finale, {
+			duration: Math.min(30, Math.max(4, lead / 380)),
+			// gentle start, constant speed through the middle, no stop at the hand-off
+			easing: (t: number) => (t < 0.15 ? (t * t) / 0.3 : t - 0.075) / 0.925,
+			force: true,
+			onComplete: finish
+		});
+	};
+
 	const triggers = sections.map((el, i) =>
 		el
 			? ScrollTrigger.create({
@@ -99,6 +152,8 @@ export async function startScrollAssembly(): Promise<() => void> {
 		pageTrigger.kill();
 		triggers.forEach((t) => t?.kill());
 		document.removeEventListener('click', onClick);
+		interrupts.forEach((t) => window.removeEventListener(t, stopTour));
+		tour.play = () => scrollToEnd(false);
 		gsap.ticker.remove(tick);
 		lenis.destroy();
 	};

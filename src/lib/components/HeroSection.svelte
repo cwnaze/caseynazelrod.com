@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { hero } from '$lib/data/hero';
 	import { stages } from '$lib/data/assembly';
+	import { tour } from '$lib/assembly/scroll.svelte';
 
 	const [first, last] = hero.name.split(' ');
 </script>
@@ -44,7 +45,17 @@
 			</div>
 		</dl>
 	</div>
-	<p class="cue" data-hero="cue">Scroll to assemble</p>
+	<button
+		type="button"
+		class="cue"
+		data-hero="cue"
+		onclick={(e) => {
+			e.stopPropagation();
+			tour.play();
+		}}
+	>
+		Scroll to assemble <span class="arrow" aria-hidden="true">↓</span>
+	</button>
 </section>
 
 <style>
@@ -190,6 +201,25 @@
 		font-size: 0.85rem;
 		text-transform: uppercase;
 		color: var(--color-ink-3);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		transition: color 200ms var(--ease-settle);
+	}
+	.cue:hover,
+	.cue:focus-visible {
+		color: var(--color-ink);
+	}
+	.arrow {
+		display: inline-block;
+		transition: transform 300ms var(--ease-settle);
+	}
+	.cue:hover .arrow {
+		transform: translateY(3px);
 	}
 
 	@media (max-width: 899px) {
